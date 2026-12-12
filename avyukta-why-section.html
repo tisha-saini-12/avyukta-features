@@ -1,0 +1,606 @@
+<!-- =========================================================================
+     AVYUKTA FEATURE PORTAL — DROP-IN "WHY CHOOSE US" (CRM & TELEPHONY) SECTION
+     Place directly below the Top Products / Card section on avyukta.in/features/.
+     Uses Geist & Inter fonts (loaded automatically if not already present).
+     ========================================================================= -->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  .avy-why-outer {
+    background: #ffffff;
+    padding-bottom: 40px;
+    overflow-x: clip;
+  }
+
+  .avy-why-wrap {
+    --avy-why-bg: #03121c;
+    --avy-why-navy: #061d2a;
+    --avy-why-cyan: #0aaac4;
+    --avy-why-cyan-light: #6ee7f2;
+    --avy-why-ink: #0b132b;
+    --avy-why-muted: #526077;
+    position: relative;
+    overflow: visible;
+    background:
+      radial-gradient(circle at 50% 8%, rgba(10, 170, 196, 0.12), transparent 48%),
+      linear-gradient(180deg, #03121c 0%, #041824 65%, #061d2a 100%);
+    color: #ffffff;
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding: 42px 20px 36px;
+  }
+
+  .avy-why-container {
+    position: relative;
+    max-width: 1220px;
+    margin: 0 auto;
+    z-index: 2;
+  }
+
+  /* Header: Eyebrow Pills + 2-Line Title */
+  .avy-why-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 26px;
+  }
+
+  .avy-why-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .avy-why-sparkle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--avy-why-cyan-light);
+    margin-right: 3px;
+  }
+
+  .avy-why-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    background: rgba(255, 255, 255, 0.04);
+    color: #e2f7fa;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .avy-why-title {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+  }
+
+  /* 3 White Cards Grid */
+  .avy-why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .avy-why-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 20px 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.5);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+
+  .avy-why-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 56px -16px rgba(10, 170, 196, 0.25);
+  }
+
+  .avy-why-card-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .avy-why-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .avy-why-badge--mint {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    color: #10b981;
+  }
+
+  .avy-why-badge--cyan {
+    background: rgba(10, 170, 196, 0.1);
+    border: 1px solid rgba(10, 170, 196, 0.35);
+    color: #057f99;
+  }
+
+  .avy-why-badge--rose {
+    background: rgba(244, 63, 94, 0.08);
+    border: 1px solid rgba(244, 63, 94, 0.28);
+    color: #e11d48;
+  }
+
+  .avy-why-card-title {
+    margin: 0 0 8px;
+    font-size: 1.24rem;
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    color: var(--avy-why-ink);
+  }
+
+  .avy-why-card-desc {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.52;
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    color: var(--avy-why-muted);
+  }
+
+  /* Bottom Decorative Strip inside Each Card */
+  .avy-why-strip {
+    position: relative;
+    height: 54px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  .avy-why-strip svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .avy-why-strip-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+  }
+
+  /* Bottom Summary + CTA + Globe-Seated Illustration Row */
+  .avy-why-footer-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 118px;
+    padding-top: 2px;
+    padding-right: 350px;
+  }
+
+  .avy-why-footer-left {
+    max-width: 430px;
+  }
+
+  .avy-why-footer-copy {
+    margin: 0 0 14px;
+    font-size: 0.85rem;
+    line-height: 1.56;
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    color: #cfe4ec;
+  }
+
+  .avy-why-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #0aaac4 0%, #057f99 100%);
+    border: 1px solid rgba(110, 231, 242, 0.35);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    box-shadow: 0 10px 24px -8px rgba(10, 170, 196, 0.55);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .avy-why-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 14px 28px -8px rgba(10, 170, 196, 0.65);
+  }
+
+  .avy-why-cta svg {
+    transition: transform 0.2s ease;
+  }
+
+  .avy-why-cta:hover svg {
+    transform: translateX(3px);
+  }
+
+  .avy-why-scene {
+    position: absolute;
+    right: 0;
+    bottom: -73px;
+    width: 336px;
+    height: 240px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 4;
+  }
+
+  .avy-why-scene svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .avy-why-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .avy-why-card:last-child {
+      grid-column: span 2;
+    }
+
+    .avy-why-footer-row {
+      padding-right: 310px;
+      min-height: 112px;
+    }
+
+    .avy-why-scene {
+      right: 0;
+      bottom: -68px;
+      width: 294px;
+      height: 210px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .avy-why-outer {
+      padding-bottom: 34px;
+    }
+
+    .avy-why-wrap {
+      padding: 40px 16px 180px;
+    }
+
+    .avy-why-header {
+      margin-bottom: 24px;
+    }
+
+    .avy-why-grid {
+      grid-template-columns: 1fr;
+      margin-bottom: 24px;
+    }
+
+    .avy-why-card:last-child {
+      grid-column: span 1;
+    }
+
+    .avy-why-card {
+      padding: 20px 18px 16px;
+    }
+
+    .avy-why-footer-row {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-right: 0;
+      min-height: auto;
+      gap: 14px;
+    }
+
+    .avy-why-scene {
+      right: 0;
+      bottom: -30px;
+      width: 280px;
+      height: 200px;
+    }
+  }
+</style>
+
+<div class="avy-why-outer">
+  <section class="avy-why-wrap" aria-label="Why Choose Avyukta CRM and Telephony">
+    <div class="avy-why-container">
+
+      <!-- Eyebrow Pills + Headline -->
+      <div class="avy-why-header">
+        <div class="avy-why-eyebrow" aria-hidden="true">
+          <span class="avy-why-sparkle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+            </svg>
+          </span>
+          <span class="avy-why-pill">Why</span>
+          <span class="avy-why-pill">Choose</span>
+          <span class="avy-why-pill">Us</span>
+        </div>
+        <h2 class="avy-why-title">
+          We power your CRM &amp; calls<br>
+          like our own.
+        </h2>
+      </div>
+
+      <!-- 3 Feature Trust Cards -->
+      <div class="avy-why-grid">
+
+        <!-- Card 1: Trust Avyukta Always (Security & Lead Protection) -->
+        <article class="avy-why-card">
+          <div class="avy-why-card-top">
+            <span class="avy-why-badge avy-why-badge--mint" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </span>
+            <h3 class="avy-why-card-title">Trust Avyukta<br>Always</h3>
+            <p class="avy-why-card-desc">
+              Protect every lead and customer record with number masking, OTP-restricted access, IP authentication, and
+              full TRAI, US &amp; UK DND compliance.
+            </p>
+          </div>
+          <div class="avy-why-strip" aria-hidden="true">
+            <!-- SWAP YOUR IMAGE: Uncomment below if using a custom banner image -->
+            <!-- <img src="assets/images/why-strip-security.jpg" alt="" class="avy-why-strip-img"> -->
+            <svg width="100%" height="76" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="avyPat1" width="72" height="76" patternUnits="userSpaceOnUse">
+                  <rect width="72" height="76" fill="#062231" />
+                  <g transform="translate(8,8) rotate(-14 14 14)" stroke="#0AAAC4" stroke-width="2.2" fill="#0D3B4F">
+                    <path d="M14 2L24 6V14C24 20.5 19.6 25.5 14 27.5C8.4 25.5 4 20.5 4 14V6L14 2Z" />
+                    <path d="M10 14.5L13 17.5L18.5 11.5" fill="none" stroke="#6EE7F2" stroke-width="2.2"
+                      stroke-linecap="round" />
+                  </g>
+                  <g transform="translate(40,36) rotate(12 13 13)" stroke="#E2F7FA" stroke-width="2" fill="#057F99">
+                    <rect x="4" y="10" width="18" height="13" rx="3" />
+                    <path d="M8 10V7a5 5 0 0 1 10 0v3" fill="none" />
+                  </g>
+                  <circle cx="54" cy="14" r="6" fill="#0AAAC4" fill-opacity="0.35" />
+                  <circle cx="18" cy="56" r="5" fill="#6EE7F2" fill-opacity="0.28" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="76" fill="url(#avyPat1)" />
+            </svg>
+          </div>
+        </article>
+
+        <!-- Card 2: CRM & Dialer Expertise -->
+        <article class="avy-why-card">
+          <div class="avy-why-card-top">
+            <span class="avy-why-badge avy-why-badge--cyan" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M7 12h2l2-3 2 6 2-3h2" />
+                <path d="M8 21h8" />
+              </svg>
+            </span>
+            <h3 class="avy-why-card-title">CRM &amp; Dialer<br>Expertise</h3>
+            <p class="avy-why-card-desc">
+              Backed by 18+ years in call center tech — unifying E-Call CRM, Predictive Dialer 25.6, AI Caller, and REST
+              APIs for Zoho, Salesforce &amp; WhatsApp WABA.
+            </p>
+          </div>
+          <div class="avy-why-strip" aria-hidden="true">
+            <!-- SWAP YOUR IMAGE: Uncomment below if using a custom banner image -->
+            <!-- <img src="assets/images/why-strip-crm.jpg" alt="" class="avy-why-strip-img"> -->
+            <svg width="100%" height="76" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="avyPat2" width="76" height="76" patternUnits="userSpaceOnUse">
+                  <rect width="76" height="76" fill="#081421" />
+                  <g transform="translate(8,10) rotate(10 14 14)" stroke="#6EE7F2" stroke-width="2" fill="#0A2E3F">
+                    <rect x="2" y="4" width="24" height="18" rx="4" />
+                    <path d="M7 13h3l2-4 3 8 2-4h4" fill="none" stroke="#0AAAC4" stroke-width="2"
+                      stroke-linecap="round" />
+                  </g>
+                  <g transform="translate(44,36) rotate(-15 13 13)" stroke="#94A3B8" stroke-width="2" fill="#132538">
+                    <path d="M6 15v-2a7 7 0 0 1 14 0v2" />
+                    <rect x="4" y="14" width="4" height="7" rx="2" />
+                    <rect x="18" y="14" width="4" height="7" rx="2" />
+                  </g>
+                  <path d="M44 14h16M44 20h10" stroke="#0AAAC4" stroke-width="2.2" stroke-linecap="round"
+                    opacity="0.65" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="76" fill="url(#avyPat2)" />
+            </svg>
+          </div>
+        </article>
+
+        <!-- Card 3: Reliability Every Time -->
+        <article class="avy-why-card">
+          <div class="avy-why-card-top">
+            <span class="avy-why-badge avy-why-badge--rose" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8L12 2z" />
+              </svg>
+            </span>
+            <h3 class="avy-why-card-title">Reliability<br>Every Time</h3>
+            <p class="avy-why-card-desc">
+              Count on flexible cloud, on-premise, and WFH architecture with clustered high-availability servers and
+              responsive 24×6 technical support.
+            </p>
+          </div>
+          <div class="avy-why-strip" aria-hidden="true">
+            <!-- SWAP YOUR IMAGE: Uncomment below if using a custom banner image -->
+            <!-- <img src="assets/images/why-strip-uptime.jpg" alt="" class="avy-why-strip-img"> -->
+            <svg width="100%" height="76" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="avyPat3" width="74" height="76" patternUnits="userSpaceOnUse">
+                  <rect width="74" height="76" fill="#EDF9FC" />
+                  <g transform="translate(8,10) rotate(-12 15 15)" stroke="#057F99" stroke-width="2" fill="#CFFAFE">
+                    <path d="M8 20h14a5 5 0 0 0 1-9.9A6.5 6.5 0 0 0 10.5 8 5 5 0 0 0 8 20z" />
+                  </g>
+                  <g transform="translate(40,36) rotate(14 14 14)" stroke="#061D2A" stroke-width="2" fill="#FFFFFF">
+                    <rect x="4" y="4" width="20" height="8" rx="2" />
+                    <rect x="4" y="15" width="20" height="8" rx="2" />
+                    <circle cx="8" cy="8" r="1.2" fill="#0AAAC4" stroke="none" />
+                    <circle cx="8" cy="19" r="1.2" fill="#10B981" stroke="none" />
+                  </g>
+                  <path d="M46 16l4 4 7-7" fill="none" stroke="#0AAAC4" stroke-width="2.4" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="76" fill="url(#avyPat3)" />
+            </svg>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Bottom Summary + Explore CTA -->
+      <div class="avy-why-footer-row">
+        <div class="avy-why-footer-left">
+          <p class="avy-why-footer-copy">
+            Reliable, scalable, and CRM-ready — our solutions connect your dialer, AI voice, and customer pipelines
+            seamlessly, saving your team time and manual effort.
+          </p>
+          <a href="#matrixTable" class="avy-why-cta"
+            onclick="return typeof avyHeroSelectCard === 'function' ? avyHeroSelectCard('all', '') : true;">
+            <span>Explore Now</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom-Right Editorial Globe & Seated Laptop Woman (anchored directly to dark/white seam) -->
+    <div class="avy-why-scene" aria-hidden="true">
+      <svg viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="avyGlobeClip">
+            <rect x="0" y="0" width="420" height="254" />
+          </clipPath>
+          <radialGradient id="avyGlobeGrad" cx="34%" cy="22%" r="74%">
+            <stop offset="0%" stop-color="#FDBA74" />
+            <stop offset="46%" stop-color="#FB923C" />
+            <stop offset="100%" stop-color="#C2410C" />
+          </radialGradient>
+          <linearGradient id="avyShirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22D3EE" />
+            <stop offset="55%" stop-color="#0AAAC4" />
+            <stop offset="100%" stop-color="#057F99" />
+          </linearGradient>
+          <pattern id="avyGrain" width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.7" fill="#7C2D12" fill-opacity="0.22" />
+            <circle cx="7" cy="6" r="0.55" fill="#FFF7ED" fill-opacity="0.16" />
+            <circle cx="4" cy="8.5" r="0.5" fill="#7C2D12" fill-opacity="0.16" />
+          </pattern>
+          <filter id="avyFootShadow" x="-30%" y="-60%" width="160%" height="220%">
+            <feGaussianBlur stdDeviation="2.4" />
+          </filter>
+        </defs>
+
+        <!-- Curved Glowing Globe (flush with right edge x=420 and bottom dark/white seam y=254) -->
+        <g clip-path="url(#avyGlobeClip)">
+          <circle cx="352" cy="316" r="186" fill="url(#avyGlobeGrad)" />
+          <circle cx="352" cy="316" r="186" fill="url(#avyGrain)" />
+          <!-- Soft Continents -->
+          <path d="M236 186c16-14 42-12 56-3 11 8 4 24-7 30-16 8-25 18-20 34 3 12-16 14-29 5-15-10-15-52 0-66z"
+            fill="#EA580C" fill-opacity="0.32" />
+          <path d="M328 156c24-9 56-4 76 14 16 14 20 38 10 54-10 15-32 10-48 3-16-7-24-21-36-28-14-9-18-36-2-43z"
+            fill="#EA580C" fill-opacity="0.28" />
+          <!-- Latitude Arc -->
+          <path d="M188 232c52-28 144-32 232 4" stroke="#FED7AA" stroke-opacity="0.35" stroke-width="1.4" fill="none" />
+          <!-- Global Call / Location Route Arc & Pin -->
+          <circle cx="242" cy="226" r="12" fill="#FFFFFF" fill-opacity="0.2" />
+          <circle cx="242" cy="226" r="4.5" fill="#FFFFFF" />
+          <path d="M245 223c38-34 86-42 132-28" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2"
+            stroke-dasharray="3.5 4.8" stroke-linecap="round" />
+          <!-- Location Pin -->
+          <g transform="translate(366, 170)">
+            <path d="M12 0C5.4 0 0 5.4 0 12c0 8.2 12 19.5 12 19.5S24 20.2 24 12c0-6.6-5.4-12-12-12z" fill="#9A3412" />
+            <circle cx="12" cy="11.5" r="4.4" fill="#FDBA74" />
+          </g>
+        </g>
+
+        <!-- Soft Stippled Shadow on White Floor Below Seam (y=287) -->
+        <ellipse cx="192" cy="287" rx="30" ry="4.5" fill="#061D2A" fill-opacity="0.22" filter="url(#avyFootShadow)" />
+
+        <!-- Supporting Back/Lower Leg (extending smoothly from under knee down across y=254 onto white floor) -->
+        <path d="M214 158c-5 42-14 90-20 124h12c7-34 17-82 24-120l-16-4z" fill="#F7B385" />
+        <path d="M214 158c-5 42-14 90-20 124h4c6-34 15-82 22-120l-6-4z" fill="#E08B5A" fill-opacity="0.5" />
+        <!-- Supporting Shoe resting firmly on white floor (y=278..288) -->
+        <path d="M206 277c-5 4-15 6-28 7-5 0.4-6.5 5.2-1.5 5.8 11.5 1.5 26 0.2 33-3.2 2.8-1.4 2-8-3.5-9.6z"
+          fill="#0C2A3B" />
+
+        <!-- Crossed Top/Front Leg (hovering knee-to-foot cleanly over the dark navy background) -->
+        <path d="M180 144c-11 26-28 60-44 88l11 5c18-28 36-61 49-88l-16-5z" fill="#FDBA74" />
+        <!-- Crossed Shoe (hovering just above seam y=229..241, subtle slate rim for dark-bg legibility) -->
+        <path d="M144 229c-5 3.5-15 5-27 4.5-4.8-0.2-6.5 4.5-1.8 5.6 10.5 2.4 24 2.2 31.5-0.8 2.8-1.1 2.2-7.4-2.7-9.3z"
+          fill="#10374D" stroke="#2D7594" stroke-width="0.9" />
+
+        <!-- Seated Skirt / Raised Knee Silhouette (extends to x=166 so lap supports laptop cleanly!) -->
+        <path d="M174 128c22-4 58-2 82 10 17 8.5 28 22 22 35-6 12-26 17-44 13-18-4-44-16-62-23-7-2.8-11-11-9-20 1.5-8 5-14 11-15z"
+          fill="#0B2E42" stroke="#1F5B7A" stroke-width="1.2" />
+
+        <!-- Torso & Cyan V-Neck Top (leaning gracefully forward at x=230..278) -->
+        <path d="M232 62c10-2 26-1 34 7 7 7 11 21 11 40l-2 32-44 3c-4-16-4-38-2-58 0.5-11 1-21 3-24z"
+          fill="url(#avyShirtGrad)" />
+        <!-- V-Neck Skin Triangle -->
+        <path d="M238 62l8 14 9-14h-17z" fill="#FDBA74" />
+        <!-- Back Arm reaching forward to laptop -->
+        <path d="M230 70l-18 39h11l16-31-9-8z" fill="#067B93" />
+        <!-- Front Arm & Sleeve bent naturally along lap/keyboard -->
+        <path d="M259 71c5 15 6 33 1 46-2.5 6.5-8 10-16 10h-27v-9h24c4-11 4-27 0-41l18-6z" fill="#22D3EE" />
+        <!-- Subtle stipple shade on sleeve -->
+        <path d="M259 71c5 15 6 33 1 46h-6c4-13 3-28 0-42l5-4z" fill="url(#avyGrain)" />
+        <!-- Hand on keyboard -->
+        <path d="M217 118h-15c-4.5 0-5.5 7 0 8h15v-8z" fill="#FDBA74" />
+
+        <!-- Sculpted Neck, Profile Face & Hair Bun (facing left-downward toward screen) -->
+        <path d="M242 48h11l2 16c-4 3-10 3-13 0V48z" fill="#FDBA74" />
+        <path d="M242 53c3 2.5 7 3 11 1.5v-4.5h-11v3z" fill="#E08B5A" fill-opacity="0.55" />
+        <!-- Hair Back & Low-Angled Bun -->
+        <circle cx="256" cy="31" r="14.5" fill="#123F56" stroke="#2D7594" stroke-width="1" />
+        <circle cx="272" cy="22" r="8" fill="#123F56" stroke="#2D7594" stroke-width="1" />
+        <!-- Profile Face looking left -->
+        <path d="M240 27c-5.5 1-8.5 7-7.5 14 0.6 4.2 2.6 8.2 5.6 10.2 3.8 2.4 9.2 1.4 12.2-2.2 2.6-3 3-10 1-16-2-5-6.3-7-11.3-6z"
+          fill="#FDBA74" />
+        <!-- Sweeping Forehead Wave Hair -->
+        <path d="M233 30c1-8 7.5-14.5 16.5-14.5 7 0 12.5 4 14.5 10.5-5.5-2-11.5-1.5-16.5 1.5-4 2.4-9.5 4.8-14.5 2.5z"
+          fill="#123F56" />
+
+        <!-- Open Laptop Resting Directly on Raised Thigh/Lap -->
+        <path d="M138 86l46-3c3 0 5.5 2 6.5 5l11 36-46 2-18-35c-1-3 0.2-5 0.5-5z" fill="#BAE6FD" stroke="#E0F2FE"
+          stroke-width="1.3" />
+        <path d="M155 126l46-1 30 6.5c2 0.6 1.5 4-1 4h-59l-16-9.5z" fill="#94A3B8" />
+      </svg>
+    </div>
+
+  </section>
+</div>

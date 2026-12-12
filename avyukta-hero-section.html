@@ -1,0 +1,2122 @@
+<!-- =========================================================================
+     AVYUKTA FEATURE PORTAL — DROP-IN HERO SECTION
+     Paste inside <body> of avyukta.in/features/ (above the feature matrix).
+     Requires: Font Awesome 6.4+ (already loaded on page). Loads Geist & Inter.
+     ========================================================================= -->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  .avy-hero-wrap {
+    --avy-hero-bg: #041824;
+    --avy-hero-ink: #ffffff;
+    --avy-hero-muted: #c2dce4;
+    --avy-hero-accent: #0aaac4;
+    --avy-hero-accent-dark: #057f99;
+    --avy-hero-accent-light: #6ee7f2;
+    --avy-hero-btn-dark: #0aaac4;
+    --avy-hero-border: transparent;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(10, 170, 196, 0.14), transparent 52%),
+      linear-gradient(180deg,
+        #03121c 0%,
+        #041824 38%,
+        #073746 62%,
+        #057f99 78%,
+        #0aaac4 88%,
+        #6ee7f2 95%,
+        #ffffff 100%);
+    color: var(--avy-hero-ink);
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv02", "cv03";
+    padding: 60px 20px 76px;
+  }
+
+  .avy-hero-container {
+    position: relative;
+    max-width: 1220px;
+    margin: 0 auto;
+    z-index: 2;
+  }
+
+  /* Headline & Subheadline */
+  .avy-hero-header {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+
+  .avy-hero-title {
+    margin: 0 0 14px;
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: clamp(2rem, 3.6vw, 3.05rem);
+    font-weight: 600;
+    line-height: 1.09;
+    letter-spacing: -0.04em;
+    color: var(--avy-hero-ink);
+  }
+
+  .avy-hero-inline-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin: 0 7px;
+    transform: translateY(-2px);
+  }
+
+  .avy-hero-inline-icon svg {
+    width: clamp(28px, 3.1vw, 38px);
+    height: clamp(28px, 3.1vw, 38px);
+  }
+
+  .avy-hero-subtitle {
+    margin: 0 auto;
+    max-width: 600px;
+    font-size: clamp(0.9rem, 1.2vw, 0.98rem);
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--avy-hero-muted);
+  }
+
+  /* Search Row */
+  .avy-hero-search-row {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 11px;
+    max-width: 740px;
+    margin: 0 auto 38px;
+  }
+
+  .avy-hero-search-box {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 16px 36px -10px rgba(3, 18, 28, 0.45);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .avy-hero-search-box:focus-within {
+    border-color: var(--avy-hero-accent-light);
+    box-shadow: 0 16px 38px -10px rgba(10, 170, 196, 0.45);
+  }
+
+  .avy-hero-select-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 12px 0 16px;
+    border-right: 1px solid #e2e8f0;
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .avy-hero-select-wrap i {
+    color: #057f99;
+    font-size: 0.9rem;
+    margin-right: 8px;
+  }
+
+  .avy-hero-select-native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .avy-hero-select-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 196px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #102a43;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 14px 4px 14px 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .avy-hero-select-lbl {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .avy-hero-select-chev {
+    width: 13px;
+    height: 13px;
+    color: #475569;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .avy-hero-search-row.is-dd-open .avy-hero-select-chev {
+    transform: rotate(180deg);
+    color: #057f99;
+  }
+
+  /* Custom Anchored Downward 4-Column Mega Popover */
+  .avy-hero-dd-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    width: min(1060px, calc(100vw - 40px));
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    padding: 15px 18px 16px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid rgba(10, 170, 196, 0.24);
+    box-shadow: 0 28px 64px -16px rgba(3, 18, 28, 0.52);
+    display: none;
+    text-align: left;
+  }
+
+  .avy-hero-search-row.is-dd-open .avy-hero-dd-menu {
+    display: block;
+    animation: avyHeroDdIn 0.16s ease-out;
+  }
+
+  @keyframes avyHeroDdIn {
+    from {
+      opacity: 0;
+      margin-top: -6px;
+    }
+
+    to {
+      opacity: 1;
+      margin-top: 0;
+    }
+  }
+
+  .avy-hero-dd-all {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #0b132b;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .avy-hero-dd-all:hover,
+  .avy-hero-dd-all.is-active {
+    background: #ecfeff;
+    border-color: #67e8f9;
+    color: #057f99;
+  }
+
+  .avy-hero-dd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 14px;
+    align-items: start;
+  }
+
+  .avy-hero-dd-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .avy-hero-dd-group+.avy-hero-dd-group {
+    border-left: 1px solid #eef2f6;
+    padding-left: 14px;
+  }
+
+  .avy-hero-dd-heading {
+    padding: 2px 8px 7px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #eef2f6;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #057f99;
+  }
+
+  .avy-hero-dd-opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 0.77rem;
+    font-weight: 500;
+    line-height: 1.32;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .avy-hero-dd-opt:hover {
+    background: #f1f5f9;
+    color: #041824;
+  }
+
+  .avy-hero-dd-opt.is-active {
+    background: #ecfeff;
+    color: #057f99;
+    font-weight: 600;
+  }
+
+  .avy-hero-dd-check {
+    font-size: 0.72rem;
+    color: #0aaac4;
+    opacity: 0;
+    flex-shrink: 0;
+  }
+
+  .avy-hero-dd-opt.is-active .avy-hero-dd-check,
+  .avy-hero-dd-all.is-active .avy-hero-dd-check {
+    opacity: 1;
+  }
+
+  .avy-hero-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #102a43;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 400;
+    padding: 14px 17px;
+  }
+
+  .avy-hero-input::placeholder {
+    color: #94a3b8;
+  }
+
+  .avy-hero-search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 26px;
+    min-height: 49px;
+    border: 1px solid rgba(110, 231, 242, 0.35);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0aaac4 0%, #057f99 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 10px 26px -6px rgba(10, 170, 196, 0.55);
+    transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+  }
+
+  .avy-hero-search-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px -6px rgba(10, 170, 196, 0.65);
+  }
+
+  /* 3-Column Bento Grid */
+  .avy-bento-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr 1.05fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .avy-bento-mid-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .avy-bento-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #041824;
+    border: 1px solid rgba(110, 231, 242, 0.22);
+    box-shadow: 0 20px 44px -14px rgba(3, 18, 28, 0.55);
+    text-decoration: none;
+    display: block;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s;
+  }
+
+  .avy-bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 52px -14px rgba(3, 18, 28, 0.68);
+  }
+
+  .avy-bento-card--tall {
+    min-height: 360px;
+  }
+
+  .avy-bento-card--medium {
+    flex: 1;
+    min-height: 236px;
+  }
+
+  /* Swappable Photo Layer (covers mockup cleanly when you add src="...") */
+  .avy-card-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    transition: transform 0.45s ease;
+  }
+
+  .avy-bento-card:hover .avy-card-photo {
+    transform: scale(1.03);
+  }
+
+  /* Angled Frosted Browser Stage for Card 3 (Matches Card 1 & 2 3D Dashboard Renders) */
+  .avy-waba-angled-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 62% 38%, rgba(10, 170, 196, 0.34), transparent 56%),
+      radial-gradient(circle at 20% 22%, rgba(37, 211, 102, 0.16), transparent 48%),
+      linear-gradient(155deg, #041824 0%, #073345 50%, #03131d 100%);
+  }
+
+  .avy-waba-browser {
+    position: absolute;
+    left: 8%;
+    top: 13%;
+    width: 108%;
+    padding: 0 4px 4px;
+    border-radius: 13px;
+    background: linear-gradient(160deg, rgba(226, 232, 240, 0.32) 0%, rgba(148, 163, 184, 0.14) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      -14px 26px 48px -8px rgba(0, 0, 0, 0.68),
+      0 0 36px rgba(10, 170, 196, 0.22);
+    transform: perspective(1000px) rotateY(-5deg) rotateX(2deg) rotate(-3.5deg);
+    transform-origin: center center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .avy-bento-card:hover .avy-waba-browser {
+    transform: perspective(1000px) rotateY(-3deg) rotateX(1deg) rotate(-2deg) scale(1.03);
+  }
+
+  .avy-waba-chrome {
+    height: 16px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .avy-waba-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .avy-waba-pillbar {
+    width: 44%;
+    height: 6px;
+    border-radius: 999px;
+    margin-left: auto;
+    margin-right: auto;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .avy-waba-screen-wrap {
+    border-radius: 9px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .avy-waba-screen {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .avy-bento-card--medium .avy-card-footer {
+    padding: 16px 20px;
+  }
+
+  /* Built-in Styled UI Placeholder Backdrop (shown until you swap a photo) */
+  .avy-card-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .avy-card-placeholder--dialer {
+    background:
+      radial-gradient(circle at 80% 18%, rgba(10, 170, 196, 0.36), transparent 55%),
+      linear-gradient(155deg, #061d2a 0%, #0a3446 55%, #041824 100%);
+  }
+
+  .avy-card-placeholder--ai {
+    background:
+      radial-gradient(circle at 75% 20%, rgba(110, 231, 242, 0.28), transparent 55%),
+      linear-gradient(155deg, #052230 0%, #094154 58%, #041824 100%);
+  }
+
+  .avy-card-placeholder--crm {
+    background:
+      radial-gradient(circle at 25% 18%, rgba(37, 211, 102, 0.24), transparent 52%),
+      radial-gradient(circle at 85% 30%, rgba(10, 170, 196, 0.34), transparent 52%),
+      linear-gradient(155deg, #061d2a 0%, #0b394d 55%, #041824 100%);
+  }
+
+  .avy-ui-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+    margin-bottom: 14px;
+  }
+
+  .avy-ui-mockup {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 14px;
+    padding: 14px;
+    backdrop-filter: blur(10px);
+    color: #f8fafc;
+  }
+
+  .avy-ui-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(15, 23, 42, 0.42);
+    margin-top: 8px;
+  }
+
+  .avy-ui-row>span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .avy-ui-row:first-child {
+    margin-top: 0;
+  }
+
+  .avy-ui-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(10, 170, 196, 0.24);
+    color: #a5f3fc;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .avy-ui-pill--green {
+    background: rgba(16, 185, 129, 0.22);
+    color: #6ee7b7;
+  }
+
+  .avy-ui-pill--gold {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+  }
+
+  /* Bottom Gradient + Caption + Arrow (Matches Reference) */
+  .avy-card-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(to top,
+        rgba(4, 15, 28, 0.94) 0%,
+        rgba(4, 15, 28, 0.58) 38%,
+        rgba(4, 15, 28, 0.06) 72%,
+        rgba(4, 15, 28, 0) 100%);
+    pointer-events: none;
+  }
+
+  .avy-card-scrim--ui {
+    background: linear-gradient(to top,
+        rgba(4, 15, 28, 0.96) 0%,
+        rgba(4, 15, 28, 0.72) 18%,
+        rgba(4, 15, 28, 0.16) 30%,
+        rgba(4, 15, 28, 0) 40%);
+  }
+
+  .avy-card-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    padding: 20px 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .avy-card-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .avy-card-arrow {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #061d2a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .avy-bento-card:hover .avy-card-arrow {
+    transform: translate(2px, -2px);
+    background: var(--avy-hero-accent);
+    color: #ffffff;
+  }
+
+  /* Middle Bottom Highlight Stat Card (Matches Avyukta Deep-to-Cyan Brand) */
+  .avy-stat-card {
+    min-height: 108px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #061d2a 0%, #057f99 55%, #0aaac4 100%);
+    border: 1px solid rgba(110, 231, 242, 0.35);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #ffffff;
+    box-shadow: 0 16px 34px -10px rgba(3, 18, 28, 0.45);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .avy-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 38px -10px rgba(5, 127, 153, 0.55);
+  }
+
+  .avy-stat-avatars {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .avy-stat-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 2.5px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  }
+
+  .avy-stat-avatar:first-child {
+    background: #cffafe;
+    color: #057f99;
+    z-index: 2;
+  }
+
+  .avy-stat-avatar:last-child {
+    background: #fde68a;
+    color: #92400e;
+    margin-left: -12px;
+    z-index: 1;
+  }
+
+  .avy-stat-meta {
+    text-align: left;
+  }
+
+  .avy-stat-number {
+    font-size: 1.95rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
+  }
+
+  .avy-stat-label {
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    color: rgba(255, 255, 255, 0.92);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 960px) {
+    .avy-bento-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .avy-bento-card--tall {
+      min-height: 360px;
+    }
+
+    .avy-bento-mid-col {
+      grid-column: span 2;
+      order: 3;
+    }
+
+    .avy-stat-card {
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .avy-hero-dd-menu {
+      width: min(720px, calc(100vw - 32px));
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .avy-hero-dd-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .avy-hero-dd-group+.avy-hero-dd-group {
+      border-left: none;
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .avy-hero-wrap {
+      padding: 44px 16px 64px;
+    }
+
+    .avy-hero-search-row {
+      flex-direction: column;
+      margin-bottom: 30px;
+    }
+
+    .avy-hero-search-box {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .avy-hero-select-wrap {
+      border-right: none;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0 14px;
+    }
+
+    .avy-hero-select-btn {
+      width: 100%;
+      max-width: none;
+      padding: 13px 4px 13px 0;
+    }
+
+    .avy-hero-dd-menu {
+      left: 0;
+      transform: none;
+      width: 100%;
+      max-height: 62vh;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .avy-hero-dd-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .avy-hero-search-btn {
+      width: 100%;
+    }
+
+    .avy-bento-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .avy-bento-mid-col {
+      grid-column: span 1;
+      order: initial;
+    }
+
+    .avy-bento-card--tall {
+      min-height: 350px;
+    }
+
+    .avy-bento-card--medium {
+      min-height: 240px;
+    }
+
+    .avy-card-placeholder {
+      padding: 18px;
+    }
+  }
+</style>
+
+<section class="avy-hero-wrap" aria-label="Avyukta Features and Services Search">
+  <div class="avy-hero-container">
+
+    <!-- Centered Headline & Subheadline -->
+    <div class="avy-hero-header">
+      <h1 class="avy-hero-title">
+        Dialer, AI &amp; CRM at<br>
+        Your
+        <span class="avy-hero-inline-icon" aria-hidden="true">
+          <!-- Inline Outline Telecom Headset / Signal Icon -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 25V22C10 14.268 16.268 8 24 8C31.732 8 38 14.268 38 22V25" stroke="#6EE7F2" stroke-width="3"
+              stroke-linecap="round" />
+            <rect x="7" y="23" width="7" height="12" rx="3.5" stroke="#6EE7F2" stroke-width="3" />
+            <rect x="34" y="23" width="7" height="12" rx="3.5" stroke="#6EE7F2" stroke-width="3" />
+            <path d="M37 35C37 38.866 33.866 42 30 42H25" stroke="#6EE7F2" stroke-width="3" stroke-linecap="round" />
+            <path d="M19 25L22 21L25 27L29 22" stroke="#0AAAC4" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+        Fingertips
+      </h1>
+      <p class="avy-hero-subtitle">
+        Explore 350+ Avyukta predictive dialer, AI voice, and E-Call CRM features — engineered for domestic and global
+        call centers, with custom modules on demand.
+      </p>
+    </div>
+
+    <!-- Search Bar (Product Selector + Search Input + Search Button) -->
+    <form class="avy-hero-search-row" id="avyHeroSearchRow" onsubmit="return avyHeroSearchSubmit(event);">
+      <div class="avy-hero-search-box">
+        <div class="avy-hero-select-wrap">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <select id="avyHeroProductSelect" class="avy-hero-select-native" aria-hidden="true" tabindex="-1">
+            <option value="all">All Services</option>
+            <option value="dialer">Predictive Dialer 25.6</option>
+            <option value="acd-ivr">Inbound ACD &amp; Multi-Level IVR</option>
+            <option value="obd">Voice Broadcasting (OBD)</option>
+            <option value="cloud-numbers">Virtual &amp; Toll-Free Numbers</option>
+            <option value="ai">24×7 AI Caller &amp; Voice Bot</option>
+            <option value="ai-amd">AI AMD &amp; Dead-Air Filter</option>
+            <option value="ai-hire">Avyukta AI Hire (Recruitment)</option>
+            <option value="ai-hrms">AI Camera HRMS &amp; Occupancy</option>
+            <option value="ai-blitz">AI Blitz Lead Generation</option>
+            <option value="ai-social">Avyukta AI Social Marketing</option>
+            <option value="ai-bpa">AI Process Automation (BPA)</option>
+            <option value="crm">E-Call URM &amp; Sales CRM</option>
+            <option value="waba">Meta WABA (WhatsApp API)</option>
+            <option value="ai-lms">Avyukta AI LMS &amp; Payroll</option>
+            <option value="hrms-task">HRMS &amp; Staff Task GPS CRM</option>
+            <option value="accounts-billing">Accounts &amp; GST Billing CRM</option>
+            <option value="helpdesk">Ticketing &amp; Helpdesk CRM</option>
+            <option value="crm-connectors">Zoho, Salesforce &amp; vTiger Sync</option>
+            <option value="truecaller">Truecaller Verified &amp; CNAM</option>
+            <option value="voip">Global &amp; India VoIP / SIP</option>
+            <option value="dubai">Dubai &amp; MENA Enterprise Suite</option>
+            <option value="gateways">GSM / PRI Gateways &amp; IP-PBX</option>
+            <option value="deploy">Cloud, On-Premise &amp; WFH Plans</option>
+            <option value="command-911">2026 AI Command &amp; 911 CAD</option>
+          </select>
+          <button type="button" class="avy-hero-select-btn" id="avyHeroDropdownBtn" aria-haspopup="listbox"
+            aria-expanded="false" onclick="avyHeroToggleDd(event)">
+            <span class="avy-hero-select-lbl" id="avyHeroDropdownLbl">All Services</span>
+            <svg class="avy-hero-select-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+        <input type="text" id="avyHeroSearchInput" class="avy-hero-input"
+          placeholder="Search features (Predictive, AI AMD, WABA, CRM)..." oninput="avyHeroLiveSearch()"
+          aria-label="Search Avyukta features or services">
+      </div>
+      <button type="submit" class="avy-hero-search-btn">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <span>Search</span>
+      </button>
+
+      <!-- Custom Clean Popover Opening Strictly Below Search Bar -->
+      <div class="avy-hero-dd-menu" id="avyHeroDdMenu" role="listbox" aria-label="Select Avyukta Service">
+        <button type="button" class="avy-hero-dd-all is-active" data-val="all"
+          onclick="avyHeroPickService('all', 'All Services')">
+          <span>All Services &amp; Products</span>
+          <i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i>
+        </button>
+
+        <div class="avy-hero-dd-grid">
+          <div class="avy-hero-dd-group">
+            <div class="avy-hero-dd-heading">Dialer &amp; Voice Solutions</div>
+            <button type="button" class="avy-hero-dd-opt" data-val="dialer"
+              onclick="avyHeroPickService('dialer', 'Predictive Dialer 25.6')"><span>Predictive Dialer 25.6</span><i
+                class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="acd-ivr"
+              onclick="avyHeroPickService('acd-ivr', 'Inbound ACD & Multi-Level IVR')"><span>Inbound ACD &amp;
+                Multi-Level IVR</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="obd"
+              onclick="avyHeroPickService('obd', 'Voice Broadcasting (OBD)')"><span>Voice Broadcasting (OBD)</span><i
+                class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="cloud-numbers"
+              onclick="avyHeroPickService('cloud-numbers', 'Virtual & Toll-Free Numbers')"><span>Virtual &amp; Toll-Free
+                Numbers</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+          </div>
+
+          <div class="avy-hero-dd-group">
+            <div class="avy-hero-dd-heading">AI &amp; Smart Automation</div>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai"
+              onclick="avyHeroPickService('ai', '24×7 AI Caller & Voice Bot')"><span>24×7 AI Caller &amp; Voice
+                Bot</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-amd"
+              onclick="avyHeroPickService('ai-amd', 'AI AMD & Dead-Air Filter')"><span>AI AMD &amp; Dead-Air
+                Filter</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-hire"
+              onclick="avyHeroPickService('ai-hire', 'Avyukta AI Hire (Recruitment)')"><span>Avyukta AI Hire
+                (Recruitment)</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-hrms"
+              onclick="avyHeroPickService('ai-hrms', 'AI Camera HRMS & Occupancy')"><span>AI Camera HRMS &amp;
+                Occupancy</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-blitz"
+              onclick="avyHeroPickService('ai-blitz', 'AI Blitz Lead Generation')"><span>AI Blitz Lead
+                Generation</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-social"
+              onclick="avyHeroPickService('ai-social', 'Avyukta AI Social Marketing')"><span>Avyukta AI Social
+                Marketing</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-bpa"
+              onclick="avyHeroPickService('ai-bpa', 'AI Process Automation (BPA)')"><span>AI Process Automation
+                (BPA)</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+          </div>
+
+          <div class="avy-hero-dd-group">
+            <div class="avy-hero-dd-heading">CRM &amp; Messaging</div>
+            <button type="button" class="avy-hero-dd-opt" data-val="crm"
+              onclick="avyHeroPickService('crm', 'E-Call URM & Sales CRM')"><span>E-Call URM &amp; Sales CRM</span><i
+                class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="waba"
+              onclick="avyHeroPickService('waba', 'Meta WABA (WhatsApp API)')"><span>Meta WABA (WhatsApp API)</span><i
+                class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-lms"
+              onclick="avyHeroPickService('ai-lms', 'Avyukta AI LMS & Payroll')"><span>Avyukta AI LMS &amp;
+                Payroll</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="hrms-task"
+              onclick="avyHeroPickService('hrms-task', 'HRMS & Staff Task GPS CRM')"><span>HRMS &amp; Staff Task GPS
+                CRM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="accounts-billing"
+              onclick="avyHeroPickService('accounts-billing', 'Accounts & GST Billing CRM')"><span>Accounts &amp; GST
+                Billing CRM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="helpdesk"
+              onclick="avyHeroPickService('helpdesk', 'Ticketing & Helpdesk CRM')"><span>Ticketing &amp; Helpdesk
+                CRM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="crm-connectors"
+              onclick="avyHeroPickService('crm-connectors', 'Zoho, Salesforce & vTiger Sync')"><span>Zoho, Salesforce
+                &amp; vTiger Sync</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="truecaller"
+              onclick="avyHeroPickService('truecaller', 'Truecaller Verified & CNAM')"><span>Truecaller Verified &amp;
+                CNAM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+          </div>
+
+          <div class="avy-hero-dd-group">
+            <div class="avy-hero-dd-heading">VoIP, Hardware &amp; Plans</div>
+            <button type="button" class="avy-hero-dd-opt" data-val="voip"
+              onclick="avyHeroPickService('voip', 'Global & India VoIP / SIP')"><span>Global &amp; India VoIP /
+                SIP</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="dubai"
+              onclick="avyHeroPickService('dubai', 'Dubai & MENA Enterprise Suite')"><span>Dubai &amp; MENA Enterprise
+                Suite</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="gateways"
+              onclick="avyHeroPickService('gateways', 'GSM / PRI Gateways & IP-PBX')"><span>GSM / PRI Gateways &amp;
+                IP-PBX</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="deploy"
+              onclick="avyHeroPickService('deploy', 'Cloud, On-Premise & WFH Plans')"><span>Cloud, On-Premise &amp; WFH
+                Plans</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="command-911"
+              onclick="avyHeroPickService('command-911', '2026 AI Command & 911 CAD')"><span>2026 AI Command &amp; 911
+                CAD</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- 3-Column Bento Grid for Services & Products -->
+    <div class="avy-bento-grid">
+
+      <!-- Card 1 (Left Tall): Predictive Dialer Portal -->
+      <a href="#matrixTable" class="avy-bento-card avy-bento-card--tall"
+        onclick="return avyHeroSelectCard('dialer', '');">
+        <img src="assets/images/hero-dialer.jpg?v=3" alt="Avyukta WebRTC Predictive Dialer Keypad"
+          class="avy-card-photo" style="object-position: center 45%;" onerror="this.style.display='none'">
+
+        <div class="avy-card-placeholder avy-card-placeholder--dialer" aria-hidden="true">
+          <span class="avy-ui-chip"><i class="fas fa-phone-volume"></i> Avyukta Dialer 25.6</span>
+          <div class="avy-ui-mockup">
+            <div class="avy-ui-row">
+              <span>Predictive Pacing Engine</span>
+              <span class="avy-ui-pill avy-ui-pill--green">Active</span>
+            </div>
+            <div class="avy-ui-row">
+              <span>Live Whisper · Barge · Snoop</span>
+              <span class="avy-ui-pill">Supervisor</span>
+            </div>
+            <div class="avy-ui-row">
+              <span>Inbound ACD &amp; Multi-Tree IVR</span>
+              <span class="avy-ui-pill">Blended</span>
+            </div>
+            <div class="avy-ui-row">
+              <span>WebRTC Browser Softphone</span>
+              <span class="avy-ui-pill avy-ui-pill--gold">WFH Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="avy-card-scrim avy-card-scrim--ui"></div>
+        <div class="avy-card-footer">
+          <h2 class="avy-card-title">Predictive Dialer,<br>Built for High Connect</h2>
+          <span class="avy-card-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Column 2 (Middle Split): Top AI Card + Bottom Stat Highlight Card -->
+      <div class="avy-bento-mid-col">
+
+        <!-- Card 2 (Middle Top): AI Caller & Automation Portal -->
+        <a href="#matrixTable" class="avy-bento-card avy-bento-card--medium"
+          onclick="return avyHeroSelectCard('dialer', 'AI');">
+          <img src="assets/images/hero-ai-voice.jpg?v=2" alt="Avyukta AI Voice Agents Portal" class="avy-card-photo"
+            style="object-position: center 55%;" onerror="this.style.display='none'">
+
+          <div class="avy-card-placeholder avy-card-placeholder--ai" aria-hidden="true">
+            <span class="avy-ui-chip"><i class="fas fa-robot"></i> AI Caller &amp; Automation</span>
+            <div class="avy-ui-mockup">
+              <div class="avy-ui-row">
+                <span>AI AMD &amp; Dead-Air Filter</span>
+                <span class="avy-ui-pill avy-ui-pill--green">95% Acc.</span>
+              </div>
+              <div class="avy-ui-row">
+                <span>Voice Bot AI &amp; Lead Scoring</span>
+                <span class="avy-ui-pill">40+ Langs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="avy-card-scrim avy-card-scrim--ui"></div>
+          <div class="avy-card-footer">
+            <h2 class="avy-card-title">AI Voice Agents,<br>Smart Automation</h2>
+            <span class="avy-card-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Stat Pill Card (Middle Bottom) -->
+        <a href="#matrixTable" class="avy-stat-card" onclick="return avyHeroSelectCard('all', '');">
+          <div class="avy-stat-avatars" aria-hidden="true">
+            <div class="avy-stat-avatar"><i class="fas fa-headset"></i></div>
+            <div class="avy-stat-avatar"><i class="fas fa-award"></i></div>
+          </div>
+          <div class="avy-stat-meta">
+            <div class="avy-stat-number">350+</div>
+            <div class="avy-stat-label">
+              <i class="fas fa-star text-xs" aria-hidden="true"></i>
+              <span>Dialer, AI &amp; CRM features</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Card 3 (Right Tall): WhatsApp WABA & CRM -->
+      <a href="#matrixTable" class="avy-bento-card avy-bento-card--tall" onclick="return avyHeroSelectCard('crm', '');">
+        <div class="avy-waba-angled-stage">
+          <div class="avy-waba-browser">
+            <div class="avy-waba-chrome" aria-hidden="true">
+              <span class="avy-waba-dot"></span>
+              <span class="avy-waba-dot"></span>
+              <span class="avy-waba-dot"></span>
+              <span class="avy-waba-pillbar"></span>
+            </div>
+            <div class="avy-waba-screen-wrap">
+              <img src="assets/images/hero-crm-waba.jpg?v=3" alt="Avyukta WhatsApp WABA and CRM Dashboard"
+                class="avy-waba-screen" onerror="this.closest('.avy-waba-angled-stage').style.display='none'">
+            </div>
+          </div>
+        </div>
+
+        <div class="avy-card-placeholder avy-card-placeholder--crm" aria-hidden="true">
+          <span class="avy-ui-chip"><i class="fab fa-whatsapp"></i> E-Call CRM &amp; WABA</span>
+          <div class="avy-ui-mockup">
+            <div class="avy-ui-row">
+              <span>WhatsApp Business API (WABA)</span>
+              <span class="avy-ui-pill avy-ui-pill--green">Meta Sync</span>
+            </div>
+            <div class="avy-ui-row">
+              <span>Sales · Ticketing · Accounts · HRMS</span>
+              <span class="avy-ui-pill">Unified</span>
+            </div>
+            <div class="avy-ui-row">
+              <span>Number Masking &amp; OTP Security</span>
+              <span class="avy-ui-pill avy-ui-pill--gold">Protected</span>
+            </div>
+            <div class="avy-ui-row">
+              <span>Zoho · Salesforce · Google CRM</span>
+              <span class="avy-ui-pill">REST API</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="avy-card-scrim avy-card-scrim--ui"></div>
+        <div class="avy-card-footer">
+          <h2 class="avy-card-title">WhatsApp WABA &amp;<br>CRM Suite</h2>
+          <span class="avy-card-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  var AVY_HERO_SERVICE_MAP = {
+    dialer: { prod: 'dialer', q: '' },
+    'acd-ivr': { prod: 'dialer', q: 'IVR' },
+    obd: { prod: 'crm', q: 'Voice Broadcasting' },
+    'cloud-numbers': { prod: 'crm', q: 'Numbers' },
+    ai: { prod: 'crm', q: 'AI Caller' },
+    'ai-amd': { prod: 'dialer', q: 'AMD' },
+    'ai-hire': { prod: 'crm', q: 'AI Hire' },
+    'ai-hrms': { prod: 'crm', q: 'HRMS' },
+    'ai-blitz': { prod: 'crm', q: 'Blitz' },
+    'ai-social': { prod: 'crm', q: 'AI Social' },
+    'ai-bpa': { prod: 'crm', q: 'BPA' },
+    crm: { prod: 'crm', q: 'CRM' },
+    waba: { prod: 'crm', q: 'WhatsApp' },
+    'ai-lms': { prod: 'crm', q: 'AI LMS' },
+    'hrms-task': { prod: 'crm', q: 'Task CRM' },
+    'accounts-billing': { prod: 'crm', q: 'Accounts' },
+    helpdesk: { prod: 'crm', q: 'Helpdesk' },
+    'crm-connectors': { prod: 'crm', q: 'Zoho' },
+    truecaller: { prod: 'crm', q: 'Truecaller' },
+    voip: { prod: 'crm', q: 'VoIP' },
+    dubai: { prod: 'crm', q: 'Dubai' },
+    gateways: { prod: 'crm', q: 'Gateway' },
+    deploy: { prod: 'crm', q: 'Cloud' },
+    'command-911': { prod: 'crm', q: '911' }
+  };
+
+  // Integrates automatically with avyukta.in/features/ (#productFilter, #searchInput, switchProduct, filterMatrix)
+  function avyHeroApplyToMatrix(productChoice, queryText, shouldScroll) {
+    var prodEl = document.getElementById('productFilter');
+    var searchEl = document.getElementById('searchInput');
+    var tableEl = document.getElementById('matrixTable');
+    var mapped = AVY_HERO_SERVICE_MAP[productChoice];
+
+    if (prodEl && typeof switchProduct === 'function') {
+      var targetProduct = mapped ? mapped.prod : 'dialer';
+
+      if (productChoice === 'all' && queryText && typeof dialerFeatures !== 'undefined' && typeof crmFeatures !== 'undefined') {
+        var qLower = queryText.toLowerCase();
+        var dialerHits = dialerFeatures.filter(function (f) { return f.Feature.toLowerCase().indexOf(qLower) !== -1; }).length;
+        var crmHits = crmFeatures.filter(function (f) { return f.Feature.toLowerCase().indexOf(qLower) !== -1; }).length;
+        if (prodEl.value === 'dialer' && dialerHits === 0 && crmHits > 0) {
+          targetProduct = 'crm';
+        } else if (prodEl.value === 'crm' && crmHits === 0 && dialerHits > 0) {
+          targetProduct = 'dialer';
+        } else {
+          targetProduct = prodEl.value;
+        }
+      }
+
+      if (prodEl.value !== targetProduct) {
+        prodEl.value = targetProduct;
+        switchProduct();
+      }
+    }
+
+    var effectiveQuery = queryText || (mapped ? mapped.q : '');
+    if (searchEl && typeof filterMatrix === 'function') {
+      searchEl.value = effectiveQuery;
+      filterMatrix();
+    }
+
+    if (shouldScroll && tableEl) {
+      tableEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Dispatch custom event so standalone listeners can react as well
+    window.dispatchEvent(new CustomEvent('avyHeroSearch', {
+      detail: { product: productChoice, query: effectiveQuery, typedQuery: queryText, shouldScroll: !!shouldScroll }
+    }));
+  }
+
+  function avyHeroSyncDdUi(val, labelText) {
+    var selectEl = document.getElementById('avyHeroProductSelect');
+    var lblEl = document.getElementById('avyHeroDropdownLbl');
+    if (selectEl && val) selectEl.value = val;
+    var items = document.querySelectorAll('#avyHeroDdMenu [data-val]');
+    var resolvedLabel = labelText || '';
+    for (var i = 0; i < items.length; i++) {
+      var match = items[i].getAttribute('data-val') === val;
+      items[i].classList.toggle('is-active', match);
+      if (match && !resolvedLabel) {
+        resolvedLabel = val === 'all' ? 'All Services' : items[i].textContent.trim();
+      }
+    }
+    if (lblEl) lblEl.textContent = resolvedLabel || 'All Services';
+  }
+
+  function avyHeroToggleDd(event) {
+    if (event) event.stopPropagation();
+    var row = document.getElementById('avyHeroSearchRow');
+    var btn = document.getElementById('avyHeroDropdownBtn');
+    if (!row) return;
+    var open = !row.classList.contains('is-dd-open');
+    row.classList.toggle('is-dd-open', open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function avyHeroCloseDd() {
+    var row = document.getElementById('avyHeroSearchRow');
+    var btn = document.getElementById('avyHeroDropdownBtn');
+    if (row) row.classList.remove('is-dd-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function avyHeroPickService(val, labelText) {
+    avyHeroSyncDdUi(val, labelText);
+    avyHeroCloseDd();
+    avyHeroSyncProduct();
+  }
+
+  document.addEventListener('click', function (e) {
+    var row = document.getElementById('avyHeroSearchRow');
+    if (row && !row.contains(e.target)) avyHeroCloseDd();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') avyHeroCloseDd();
+  });
+
+  function avyHeroSyncProduct() {
+    var prod = document.getElementById('avyHeroProductSelect').value;
+    var q = document.getElementById('avyHeroSearchInput').value.trim();
+    avyHeroApplyToMatrix(prod, q, false);
+  }
+
+  function avyHeroLiveSearch() {
+    var prod = document.getElementById('avyHeroProductSelect').value;
+    var q = document.getElementById('avyHeroSearchInput').value.trim();
+    avyHeroApplyToMatrix(prod, q, false);
+  }
+
+  function avyHeroSearchSubmit(event) {
+    event.preventDefault();
+    avyHeroCloseDd();
+    var prod = document.getElementById('avyHeroProductSelect').value;
+    var q = document.getElementById('avyHeroSearchInput').value.trim();
+    avyHeroApplyToMatrix(prod, q, true);
+    return false;
+  }
+
+  function avyHeroSelectCard(productChoice, defaultQuery) {
+    avyHeroSyncDdUi(productChoice, '');
+    avyHeroCloseDd();
+    var inputEl = document.getElementById('avyHeroSearchInput');
+    if (inputEl) inputEl.value = defaultQuery || '';
+    avyHeroApplyToMatrix(productChoice, defaultQuery || '', true);
+    return false;
+  }
+</script>
+
+<!-- =========================================================================
+     AVYUKTA TOP PRODUCTS — EXPANDING 4-CARD SHOWCASE (Matches Reference UI)
+     ========================================================================= -->
+<style>
+  .avy-svc-section {
+    background: #ffffff;
+    color: #0b132b;
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding: 52px 20px 84px;
+  }
+
+  .avy-svc-container {
+    max-width: 1220px;
+    margin: 0 auto;
+  }
+
+  /* Asymmetric Split Header */
+  .avy-svc-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 34px;
+  }
+
+  .avy-svc-header-left {
+    max-width: 540px;
+  }
+
+  .avy-svc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .avy-svc-sparkle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #0b132b;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .avy-svc-pills {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .avy-svc-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #0b132b;
+    background: #ffffff;
+  }
+
+  .avy-svc-pill+.avy-svc-pill {
+    margin-left: -1px;
+  }
+
+  .avy-svc-heading {
+    margin: 0;
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: #0b132b;
+  }
+
+  .avy-svc-header-right {
+    max-width: 390px;
+    padding-bottom: 2px;
+  }
+
+  .avy-svc-copy {
+    margin: 0 0 16px;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    font-weight: 400;
+    color: #334155;
+    letter-spacing: -0.008em;
+  }
+
+  .avy-svc-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #0b132b;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .avy-svc-cta:hover {
+    background: #17254a;
+    transform: translateY(-1px);
+  }
+
+  .avy-svc-cta i {
+    font-size: 0.78rem;
+    transition: transform 0.2s ease;
+  }
+
+  .avy-svc-cta:hover i {
+    transform: translateX(2px);
+  }
+
+  /* 4-Card Expanding Track */
+  .avy-svc-viewport {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .avy-svc-track {
+    --svc-gap: 12px;
+    display: flex;
+    align-items: stretch;
+    gap: var(--svc-gap);
+    width: 100%;
+  }
+
+  .avy-svc-card {
+    position: relative;
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 364px;
+    border-radius: 12px;
+    padding: 24px;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+      flex 1.05s cubic-bezier(0.22, 0.82, 0.28, 1),
+      padding 1.05s cubic-bezier(0.22, 0.82, 0.28, 1),
+      box-shadow 0.45s ease;
+  }
+
+  @media (min-width: 961px) {
+    .avy-svc-track.has-active .avy-svc-card:not(.is-expanded) {
+      flex: 1 1 0%;
+      padding: 22px 14px;
+    }
+
+    .avy-svc-track.has-active .avy-svc-card:not(.is-expanded) .avy-svc-card-content {
+      max-width: 100%;
+    }
+
+    .avy-svc-track.has-active .avy-svc-card:not(.is-expanded) .avy-svc-card-title {
+      font-size: clamp(0.88rem, 1.02vw, 1.02rem);
+      line-height: 1.2;
+    }
+
+    .avy-svc-track.has-active .avy-svc-card:not(.is-expanded) .avy-svc-card-desc {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+
+    .avy-svc-card.is-expanded {
+      flex: 5.5 1 0%;
+    }
+
+    .avy-svc-card.is-expanded .avy-svc-card-content {
+      max-width: 222px;
+    }
+  }
+
+  /* Exact 4 Color Palettes Matching Reference + Contrast Pairs */
+  .avy-svc-card--plum {
+    background: #4b0c2e;
+    color: #ffffff;
+  }
+
+  .avy-svc-card--pink {
+    background: #fbc4e2;
+    color: #4b0c2e;
+  }
+
+  .avy-svc-card--cobalt {
+    background: #2832b8;
+    color: #ffffff;
+  }
+
+  .avy-svc-card--mint {
+    background: #8bf0ba;
+    color: #05331e;
+  }
+
+  /* Left Text Column inside Card */
+  .avy-svc-card-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 218px;
+    flex-shrink: 0;
+  }
+
+  .avy-svc-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    margin-bottom: 22px;
+    flex-shrink: 0;
+  }
+
+  .avy-svc-card--plum .avy-svc-icon {
+    background: #f9735b;
+    color: #4b0c2e;
+  }
+
+  .avy-svc-card--pink .avy-svc-icon {
+    background: #4b0c2e;
+    color: #fbc4e2;
+  }
+
+  .avy-svc-card--cobalt .avy-svc-icon {
+    background: #8bf0ba;
+    color: #2832b8;
+  }
+
+  .avy-svc-card--mint .avy-svc-icon {
+    background: #05331e;
+    color: #8bf0ba;
+  }
+
+  .avy-svc-card-title {
+    margin: 0;
+    font-size: clamp(1.22rem, 1.7vw, 1.48rem);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    transition: font-size 0.9s cubic-bezier(0.22, 0.82, 0.28, 1);
+  }
+
+  .avy-svc-card-desc {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.48;
+    font-weight: 400;
+    opacity: 0.9;
+    transition:
+      opacity 0.45s ease,
+      transform 0.55s ease;
+  }
+
+  /* Right Visual Reveal Area (Appears on Expand) */
+  .avy-svc-card-visual {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    bottom: 20px;
+    left: 258px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(26px) scale(0.96);
+    pointer-events: none;
+    transition:
+      opacity 0.55s ease,
+      transform 0.92s cubic-bezier(0.22, 0.82, 0.28, 1);
+  }
+
+  .avy-svc-card.is-expanded .avy-svc-card-visual {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    transition-delay: 0.16s;
+  }
+
+  .avy-svc-visual-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.24));
+  }
+
+  /* Built-in Product UI Mockup Visuals (Replaced cleanly if <img> is uncommented) */
+  .avy-svc-stage {
+    width: 100%;
+    max-width: 490px;
+    height: 100%;
+    max-height: 292px;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
+  }
+
+  .avy-svc-stage--dialer {
+    background: #1b0713;
+    border: 1px solid rgba(249, 115, 91, 0.35);
+    color: #fff5f5;
+  }
+
+  .avy-svc-stage--ai {
+    background: linear-gradient(145deg, #ffffff 0%, #f5e6ef 100%);
+    border: 1px solid rgba(75, 12, 46, 0.16);
+    color: #4b0c2e;
+  }
+
+  .avy-svc-stage--voip {
+    background: #13196e;
+    border: 1px solid rgba(139, 240, 186, 0.32);
+    color: #eef2ff;
+  }
+
+  .avy-svc-stage--crm {
+    background: #042516;
+    border: 1px solid rgba(139, 240, 186, 0.3);
+    color: #ecfdf5;
+  }
+
+  .avy-svc-stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .avy-svc-stage--ai .avy-svc-stage-head {
+    border-bottom-color: rgba(75, 12, 46, 0.12);
+  }
+
+  .avy-svc-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .avy-svc-badge--coral {
+    background: rgba(249, 115, 91, 0.22);
+    color: #ffad9e;
+  }
+
+  .avy-svc-badge--plum {
+    background: rgba(75, 12, 46, 0.12);
+    color: #4b0c2e;
+  }
+
+  .avy-svc-badge--mint {
+    background: rgba(139, 240, 186, 0.2);
+    color: #8bf0ba;
+  }
+
+  .avy-svc-stage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .avy-svc-tile {
+    padding: 10px 11px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .avy-svc-stage--ai .avy-svc-tile {
+    background: rgba(75, 12, 46, 0.05);
+    border-color: rgba(75, 12, 46, 0.1);
+  }
+
+  .avy-svc-tile-label {
+    font-size: 10px;
+    opacity: 0.72;
+    margin-bottom: 3px;
+  }
+
+  .avy-svc-tile-val {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .avy-svc-stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .avy-svc-stage--ai .avy-svc-stage-bar {
+    background: #4b0c2e;
+    color: #fbc4e2;
+  }
+
+  /* Tablet & Mobile Responsive */
+  @media (max-width: 960px) {
+    .avy-svc-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .avy-svc-viewport {
+      overflow: visible;
+    }
+
+    .avy-svc-track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      transform: none !important;
+    }
+
+    .avy-svc-card {
+      flex: none;
+      width: 100%;
+      height: auto;
+      min-height: 310px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .avy-svc-card-content {
+      max-width: 100%;
+    }
+
+    .avy-svc-card-visual {
+      position: static;
+      margin-top: 18px;
+      opacity: 1;
+      transform: none;
+      display: none;
+    }
+
+    .avy-svc-card.is-expanded .avy-svc-card-visual {
+      display: flex;
+    }
+
+    .avy-svc-stage {
+      max-height: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .avy-svc-section {
+      padding: 40px 16px 64px;
+    }
+
+    .avy-svc-track {
+      grid-template-columns: 1fr;
+    }
+
+    .avy-svc-card {
+      min-height: 270px;
+      padding: 22px;
+    }
+
+    .avy-svc-stage-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section class="avy-svc-section" aria-label="Top Avyukta Products">
+  <div class="avy-svc-container">
+
+    <!-- Header Row -->
+    <div class="avy-svc-header">
+      <div class="avy-svc-header-left">
+        <div class="avy-svc-eyebrow">
+          <span class="avy-svc-sparkle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            </svg>
+          </span>
+          <span class="avy-svc-pills">
+            <span class="avy-svc-pill">Popular</span>
+            <span class="avy-svc-pill">Now</span>
+          </span>
+        </div>
+        <h2 class="avy-svc-heading">
+          Check out our top<br>
+          products for you.
+        </h2>
+      </div>
+
+      <div class="avy-svc-header-right">
+        <p class="avy-svc-copy">
+          Discover top on-demand solutions: predictive dialer, AI voice automation, cloud VoIP, and WhatsApp E-Call CRM.
+        </p>
+        <a href="#matrixTable" class="avy-svc-cta" onclick="return avyHeroSelectCard('all', '');">
+          <span>Explore Now</span>
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive 4-Card Expanding Strip -->
+    <div class="avy-svc-viewport">
+      <div class="avy-svc-track" id="avySvcTrack" data-active="-1" onmouseleave="avySvcScheduleCollapse()">
+
+        <!-- Card 1: Predictive Dialer 25.6 -->
+        <a href="#matrixTable" class="avy-svc-card avy-svc-card--plum" data-index="0"
+          onmouseenter="avySvcScheduleExpand(0)" onfocus="avySvcExpand(0)" onblur="avySvcScheduleCollapse()"
+          onclick="return avySvcCardClick(event, 0, 'dialer', '');">
+          <div class="avy-svc-card-content">
+            <div>
+              <span class="avy-svc-icon" aria-hidden="true"><i class="fas fa-phone-volume"></i></span>
+              <h3 class="avy-svc-card-title">Predictive<br>Dialer 25.6</h3>
+            </div>
+            <p class="avy-svc-card-desc">
+              Maximize agent talk time with predictive, progressive &amp; preview outbound dialing modes!
+            </p>
+          </div>
+
+          <div class="avy-svc-card-visual" aria-hidden="true">
+            <!-- SWAP PRODUCT IMAGE: Uncomment <img> and remove .avy-svc-stage if using your own PNG/photo -->
+            <!-- <img src="assets/images/product-dialer.png" alt="Avyukta Dialer 25.6" class="avy-svc-visual-img"> -->
+            <div class="avy-svc-stage avy-svc-stage--dialer">
+              <div class="avy-svc-stage-head">
+                <span><i class="fas fa-wave-square"></i>&nbsp; Avyukta Dialer 25.6</span>
+                <span class="avy-svc-badge avy-svc-badge--coral">111 Features</span>
+              </div>
+              <div class="avy-svc-stage-grid">
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Dialing Modes</div>
+                  <div class="avy-svc-tile-val">4 Outbound + ACD</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Live QA Controls</div>
+                  <div class="avy-svc-tile-val">Whisper · Barge</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Remote Agents</div>
+                  <div class="avy-svc-tile-val">Built-in WebRTC</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Compliance</div>
+                  <div class="avy-svc-tile-val">DND / DNC Ready</div>
+                </div>
+              </div>
+              <div class="avy-svc-stage-bar">
+                <span>Real-Time Wallboard &amp; FTP Recording Sync</span>
+                <span class="avy-svc-badge avy-svc-badge--coral">Live</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2: AI Voice & Automation -->
+        <a href="#matrixTable" class="avy-svc-card avy-svc-card--pink" data-index="1"
+          onmouseenter="avySvcScheduleExpand(1)" onfocus="avySvcExpand(1)" onblur="avySvcScheduleCollapse()"
+          onclick="return avySvcCardClick(event, 1, 'dialer', 'AI');">
+          <div class="avy-svc-card-content">
+            <div>
+              <span class="avy-svc-icon" aria-hidden="true"><i class="fas fa-robot"></i></span>
+              <h3 class="avy-svc-card-title">AI Voice &amp;<br>Automation</h3>
+            </div>
+            <p class="avy-svc-card-desc">
+              Automate outreach &amp; screening with AI Caller, 95% AI AMD and Dead-Air filtration!
+            </p>
+          </div>
+
+          <div class="avy-svc-card-visual" aria-hidden="true">
+            <!-- <img src="assets/images/product-ai.png" alt="Avyukta AI Voice" class="avy-svc-visual-img"> -->
+            <div class="avy-svc-stage avy-svc-stage--ai">
+              <div class="avy-svc-stage-head">
+                <span><i class="fas fa-microphone-lines"></i>&nbsp; AI Caller · Hire AI · AI Chat</span>
+                <span class="avy-svc-badge avy-svc-badge--plum">AI Suite</span>
+              </div>
+              <div class="avy-svc-stage-grid">
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">AI AMD &amp; Dead-Air</div>
+                  <div class="avy-svc-tile-val">Up to 95% Acc.</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Voice Agents</div>
+                  <div class="avy-svc-tile-val">40+ Languages</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Flow Builder</div>
+                  <div class="avy-svc-tile-val">No-Code Visual</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Intelligence</div>
+                  <div class="avy-svc-tile-val">AI Lead Scoring</div>
+                </div>
+              </div>
+              <div class="avy-svc-stage-bar">
+                <span>24×7 Automated Outbound &amp; Inbound Voice Bots</span>
+                <span>Active</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3: Cloud VoIP & IP-PBX -->
+        <a href="#matrixTable" class="avy-svc-card avy-svc-card--cobalt" data-index="2"
+          onmouseenter="avySvcScheduleExpand(2)" onfocus="avySvcExpand(2)" onblur="avySvcScheduleCollapse()"
+          onclick="return avySvcCardClick(event, 2, 'dialer', 'IVR');">
+          <div class="avy-svc-card-content">
+            <div>
+              <span class="avy-svc-icon" aria-hidden="true"><i class="fas fa-cloud"></i></span>
+              <h3 class="avy-svc-card-title">Cloud VoIP<br>&amp; IP-PBX</h3>
+            </div>
+            <p class="avy-svc-card-desc">
+              Global SIP trunks, Inbound ACD, Multi-Tree IVR &amp; PRI connectivity built for scale!
+            </p>
+          </div>
+
+          <div class="avy-svc-card-visual" aria-hidden="true">
+            <!-- <img src="assets/images/product-voip.png" alt="Avyukta Cloud VoIP and IP-PBX" class="avy-svc-visual-img"> -->
+            <div class="avy-svc-stage avy-svc-stage--voip">
+              <div class="avy-svc-stage-head">
+                <span><i class="fas fa-network-wired"></i>&nbsp; Cloud Telephony &amp; Trunks</span>
+                <span class="avy-svc-badge avy-svc-badge--mint">Global</span>
+              </div>
+              <div class="avy-svc-stage-grid">
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Deployment</div>
+                  <div class="avy-svc-tile-val">Cloud / On-Prem</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Smart Routing</div>
+                  <div class="avy-svc-tile-val">ANI / DNIS + IVR</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Connectivity</div>
+                  <div class="avy-svc-tile-val">SIP · PRI · GSM</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Regions</div>
+                  <div class="avy-svc-tile-val">India · Dubai · US</div>
+                </div>
+              </div>
+              <div class="avy-svc-stage-bar">
+                <span>Clustered Load Balancing &amp; HA Heartbeat Ready</span>
+                <span class="avy-svc-badge avy-svc-badge--mint">99.9% HA</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4: E-Call CRM & WABA -->
+        <a href="#matrixTable" class="avy-svc-card avy-svc-card--mint" data-index="3"
+          onmouseenter="avySvcScheduleExpand(3)" onfocus="avySvcExpand(3)" onblur="avySvcScheduleCollapse()"
+          onclick="return avySvcCardClick(event, 3, 'crm', '');">
+          <div class="avy-svc-card-content">
+            <div>
+              <span class="avy-svc-icon" aria-hidden="true"><i class="fab fa-whatsapp"></i></span>
+              <h3 class="avy-svc-card-title">E-Call CRM<br>&amp; WABA</h3>
+            </div>
+            <p class="avy-svc-card-desc">
+              Unify leads, WhatsApp Business API, ticketing &amp; REST APIs for Zoho and Salesforce!
+            </p>
+          </div>
+
+          <div class="avy-svc-card-visual" aria-hidden="true">
+            <!-- <img src="assets/images/product-crm.png" alt="Avyukta E-Call CRM and WABA" class="avy-svc-visual-img"> -->
+            <div class="avy-svc-stage avy-svc-stage--crm">
+              <div class="avy-svc-stage-head">
+                <span><i class="fas fa-diagram-project"></i>&nbsp; Avyukta E-Call CRM (URM)</span>
+                <span class="avy-svc-badge avy-svc-badge--mint">247 Features</span>
+              </div>
+              <div class="avy-svc-stage-grid">
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Omnichannel</div>
+                  <div class="avy-svc-tile-val">Meta WABA + SMS</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">CRM Suite</div>
+                  <div class="avy-svc-tile-val">Sales · Ticket · HR</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Security</div>
+                  <div class="avy-svc-tile-val">Number Masking</div>
+                </div>
+                <div class="avy-svc-tile">
+                  <div class="avy-svc-tile-label">Integrations</div>
+                  <div class="avy-svc-tile-val">Zoho · Salesforce</div>
+                </div>
+              </div>
+              <div class="avy-svc-stage-bar">
+                <span>Truecaller Verified ID &amp; Google Workspace Sync</span>
+                <span class="avy-svc-badge avy-svc-badge--mint">Connected</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  var avySvcExpandTimer = null;
+  var avySvcCollapseTimer = null;
+
+  function avySvcClearTimers() {
+    if (avySvcExpandTimer) {
+      clearTimeout(avySvcExpandTimer);
+      avySvcExpandTimer = null;
+    }
+    if (avySvcCollapseTimer) {
+      clearTimeout(avySvcCollapseTimer);
+      avySvcCollapseTimer = null;
+    }
+  }
+
+  function avySvcScheduleExpand(index) {
+    if (window.innerWidth <= 960) return;
+    avySvcClearTimers();
+    avySvcExpandTimer = setTimeout(function () {
+      avySvcExpand(index);
+    }, 80);
+  }
+
+  function avySvcScheduleCollapse() {
+    if (window.innerWidth <= 960) return;
+    avySvcClearTimers();
+    avySvcCollapseTimer = setTimeout(function () {
+      avySvcCollapse();
+    }, 180);
+  }
+
+  function avySvcExpand(index) {
+    var track = document.getElementById('avySvcTrack');
+    if (!track) return;
+    track.setAttribute('data-active', String(index));
+    track.classList.add('has-active');
+    var cards = track.querySelectorAll('.avy-svc-card');
+    for (var i = 0; i < cards.length; i++) {
+      if (i === index) {
+        cards[i].classList.add('is-expanded');
+      } else {
+        cards[i].classList.remove('is-expanded');
+      }
+    }
+  }
+
+  function avySvcCollapse() {
+    var track = document.getElementById('avySvcTrack');
+    if (!track) return;
+    track.setAttribute('data-active', '-1');
+    track.classList.remove('has-active');
+    var cards = track.querySelectorAll('.avy-svc-card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.remove('is-expanded');
+    }
+  }
+
+  function avySvcCardClick(event, index, productChoice, defaultQuery) {
+    var isTouchViewport = window.innerWidth <= 960;
+    var track = document.getElementById('avySvcTrack');
+    if (isTouchViewport && track) {
+      var cards = track.querySelectorAll('.avy-svc-card');
+      var target = cards[index];
+      if (target && !target.classList.contains('is-expanded')) {
+        event.preventDefault();
+        avySvcExpand(index);
+        return false;
+      }
+    }
+    return avyHeroSelectCard(productChoice, defaultQuery);
+  }
+</script>

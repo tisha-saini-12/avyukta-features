@@ -1,0 +1,699 @@
+<!-- =========================================================================
+     AVYUKTA FEATURE PORTAL — BOOK A LIVE DEMO BANNER SECTION
+     Place directly below the AI CRM Interactive Showcase (#ai-crm-showcase).
+     ========================================================================= -->
+
+<style>
+  .avy-demo-band {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .avy-demo-card {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    padding: 72px 24px 32px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 86% 20%, rgba(10, 170, 196, 0.22), transparent 54%),
+      radial-gradient(circle at 12% 85%, rgba(110, 231, 242, 0.18), transparent 48%),
+      linear-gradient(125deg, #f1fafd 0%, #dff3f9 52%, #cbeaf5 100%);
+    border-top: 1px solid rgba(5, 127, 153, 0.14);
+    border-bottom: 1px solid rgba(5, 127, 153, 0.14);
+    isolation: isolate;
+  }
+
+  /* Subtle Decorative Concentric Arcs matching minimal editorial card */
+  .avy-demo-arcs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+  }
+
+  .avy-demo-arcs svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .avy-demo-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1220px;
+    margin: 0 auto;
+  }
+
+  .avy-demo-eyebrow {
+    margin: 0 0 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #057f99;
+  }
+
+  .avy-demo-title {
+    margin: 0 0 42px;
+    max-width: 860px;
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    font-weight: 600;
+    line-height: 1.09;
+    letter-spacing: -0.04em;
+    color: #041824;
+  }
+
+  .avy-demo-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+
+  .avy-demo-copy {
+    margin: 0;
+    max-width: 340px;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    letter-spacing: -0.01em;
+    color: #364b5e;
+  }
+
+  .avy-demo-action-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 340px;
+  }
+
+  .avy-demo-btn {
+    width: 100%;
+    min-width: 340px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 8px 8px 8px 26px;
+    border-radius: 999px;
+    border: none;
+    background: #041824;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+    box-shadow: 0 16px 34px -12px rgba(4, 24, 36, 0.45);
+    transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .avy-demo-btn:hover {
+    background: #057f99;
+    transform: translateY(-2px);
+    box-shadow: 0 20px 38px -12px rgba(5, 127, 153, 0.45);
+  }
+
+  .avy-demo-btn:focus-visible {
+    outline: 3px solid #0aaac4;
+    outline-offset: 3px;
+  }
+
+  .avy-demo-btn-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #041824;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+  }
+
+  .avy-demo-btn:hover .avy-demo-btn-circle {
+    transform: translate(2px, -2px);
+  }
+
+  .avy-demo-btn-circle svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .avy-demo-note {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #465d70;
+    letter-spacing: -0.005em;
+  }
+
+  /* Quick Book Demo Modal */
+  .avy-demo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 18, 28, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  .avy-demo-modal.is-open {
+    display: flex;
+  }
+
+  .avy-demo-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 24px;
+    background: #ffffff;
+    padding: 28px;
+    box-shadow: 0 32px 72px -18px rgba(4, 24, 36, 0.45);
+    border: 1px solid rgba(5, 127, 153, 0.16);
+    color: #041824;
+  }
+
+  .avy-demo-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .avy-demo-modal-tag {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #057f99;
+  }
+
+  .avy-demo-modal-title {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .avy-demo-modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .avy-demo-modal-close:hover {
+    background: #041824;
+    color: #ffffff;
+    border-color: #041824;
+  }
+
+  .avy-demo-form {
+    display: grid;
+    gap: 12px;
+  }
+
+  .avy-demo-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .avy-demo-field input,
+  .avy-demo-field select {
+    width: 100%;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 0 13px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: #041824;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .avy-demo-field input:focus,
+  .avy-demo-field select:focus {
+    background: #ffffff;
+    border-color: #0aaac4;
+    box-shadow: 0 0 0 3px rgba(10, 170, 196, 0.16);
+  }
+
+  .avy-demo-submit {
+    margin-top: 6px;
+    width: 100%;
+    height: 46px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #041824 0%, #057f99 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .avy-demo-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px -10px rgba(5, 127, 153, 0.45);
+  }
+
+  .avy-demo-success {
+    display: none;
+    padding: 18px 16px;
+    border-radius: 16px;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+    color: #0e7490;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .avy-demo-success.is-visible {
+    display: block;
+  }
+
+  @media (max-width: 980px) {
+    .avy-demo-card {
+      padding: 54px 24px;
+    }
+
+    .avy-demo-title {
+      margin-bottom: 32px;
+    }
+
+    .avy-demo-action-col,
+    .avy-demo-btn {
+      min-width: 0;
+      width: 100%;
+      max-width: 420px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .avy-demo-band {
+      padding: 0;
+    }
+
+    .avy-demo-card {
+      border-radius: 0;
+      padding: 42px 18px;
+    }
+
+    .avy-demo-eyebrow {
+      margin-bottom: 14px;
+    }
+
+    .avy-demo-title {
+      margin-bottom: 24px;
+      font-size: clamp(1.65rem, 6.8vw, 2.1rem);
+    }
+
+    .avy-demo-bottom {
+      gap: 24px;
+    }
+
+    .avy-demo-copy {
+      max-width: 100%;
+    }
+
+    .avy-demo-action-col,
+    .avy-demo-btn {
+      min-width: 0;
+      width: 100%;
+      max-width: none;
+    }
+
+    .avy-demo-btn {
+      padding: 7px 7px 7px 20px;
+      font-size: 0.88rem;
+    }
+
+    .avy-demo-note {
+      padding-left: 6px;
+    }
+  }
+
+  /* Integrated Compact Footer inside Book a Demo Canvas */
+  .avy-demo-footer {
+    margin-top: 52px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(5, 127, 153, 0.16);
+  }
+
+  .avy-df-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px 48px;
+    flex-wrap: wrap;
+  }
+
+  .avy-df-brand-col {
+    max-width: 470px;
+  }
+
+  .avy-df-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #041824;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+  }
+
+  .avy-df-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(5, 127, 153, 0.11);
+    border: 1px solid rgba(5, 127, 153, 0.22);
+    color: #057f99;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .avy-df-address {
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.81rem;
+    line-height: 1.55;
+    color: #364b5e;
+  }
+
+  .avy-df-address i {
+    color: #057f99;
+    margin-top: 4px;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+
+  .avy-df-details {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 14px 28px;
+    align-items: start;
+  }
+
+  .avy-df-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .avy-df-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #057f99;
+  }
+
+  .avy-df-val {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #041824;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+  }
+
+  a.avy-df-val:hover {
+    color: #057f99;
+  }
+
+  .avy-df-sub {
+    font-size: 0.75rem;
+    color: #465d70;
+    text-decoration: none;
+  }
+
+  a.avy-df-sub:hover {
+    color: #041824;
+  }
+
+  .avy-df-bottom {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(5, 127, 153, 0.11);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: #4b6175;
+  }
+
+  .avy-df-links {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .avy-df-links a {
+    color: #364b5e;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .avy-df-links a:hover {
+    color: #057f99;
+  }
+
+  @media (max-width: 920px) {
+    .avy-df-details {
+      grid-template-columns: repeat(2, minmax(0, auto));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .avy-demo-footer {
+      margin-top: 38px;
+      padding-top: 22px;
+    }
+
+    .avy-df-details {
+      width: 100%;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .avy-df-val {
+      white-space: normal;
+    }
+  }
+</style>
+
+<section class="avy-demo-band" id="book-demo" aria-label="Book a free Avyukta live demo">
+  <div class="avy-demo-card">
+    <div class="avy-demo-arcs" aria-hidden="true">
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none">
+        <circle cx="1090" cy="240" r="245" stroke="rgba(5, 127, 153, 0.14)" stroke-width="1.25"/>
+        <circle cx="1090" cy="240" r="335" stroke="rgba(5, 127, 153, 0.11)" stroke-width="1.25"/>
+        <circle cx="1090" cy="240" r="425" stroke="rgba(5, 127, 153, 0.08)" stroke-width="1.25"/>
+      </svg>
+    </div>
+
+    <div class="avy-demo-inner">
+      <p class="avy-demo-eyebrow">Ready when you are</p>
+      <h2 class="avy-demo-title">Not sure where to start? Start with a free live demo.</h2>
+
+      <div class="avy-demo-bottom">
+        <p class="avy-demo-copy">
+          Tell us what you are trying to automate. An Avyukta product specialist will guide you to the right Dialer, AI CRM, and WABA setup, with no obligation.
+        </p>
+
+        <div class="avy-demo-action-col">
+          <button type="button" class="avy-demo-btn" id="avyBookDemoTrigger" onclick="avyDemoOpenModal()">
+            <span>I am not sure, book a free demo</span>
+            <span class="avy-demo-btn-circle" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 14L14 6"/>
+                <path d="M7 6h7v7"/>
+              </svg>
+            </span>
+          </button>
+          <p class="avy-demo-note">A 15-minute live walkthrough with a verified Avyukta specialist.</p>
+        </div>
+      </div>
+
+      <!-- Integrated Compact Address & Contact Footer -->
+      <footer class="avy-demo-footer" id="avyFooter" aria-label="Avyukta Contact and Address">
+        <div class="avy-df-top">
+          <div class="avy-df-brand-col">
+            <a href="https://www.avyukta.in/" target="_blank" rel="noopener" class="avy-df-brand">
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="#041824"/>
+                <path d="M8 17v-1a8 8 0 0 1 16 0v1" stroke="#6ee7f2" stroke-width="2.3" stroke-linecap="round"/>
+                <rect x="6.5" y="16" width="3.5" height="6" rx="1.75" fill="#0aaac4"/>
+                <rect x="22" y="16" width="3.5" height="6" rx="1.75" fill="#0aaac4"/>
+              </svg>
+              <span>Avyukta Intellicall</span>
+              <span class="avy-df-tag">Dialer · AI · CRM</span>
+            </a>
+            <p class="avy-df-address">
+              <i class="fas fa-location-dot" aria-hidden="true"></i>
+              <span>A-26, Laxminarayan Vihar, Near Kotecha Building, Vande Mataram Road, Bharat Mata Circle, Jaipur – 302020, Rajasthan, India</span>
+            </p>
+          </div>
+
+          <div class="avy-df-details">
+            <div class="avy-df-item">
+              <span class="avy-df-label">Phone &amp; WhatsApp Bot</span>
+              <a href="tel:+918560000600" class="avy-df-val">+91 85600 00600</a>
+              <a href="https://wa.me/919216024667" target="_blank" rel="noopener noreferrer" class="avy-df-sub">WhatsApp Bot: +91 92160 24667</a>
+              <a href="tel:+918062676646" class="avy-df-sub">Sales: +91 80626 76646</a>
+            </div>
+
+            <div class="avy-df-item">
+              <span class="avy-df-label">Email</span>
+              <a href="mailto:sales@avyukta.in" class="avy-df-val">sales@avyukta.in</a>
+              <a href="mailto:anurag.s@avyukta.in" class="avy-df-sub">anurag.s@avyukta.in</a>
+            </div>
+
+            <div class="avy-df-item">
+              <span class="avy-df-label">Support Hours</span>
+              <span class="avy-df-val">Mon – Sat · 9:30 AM – 6:30 PM</span>
+              <span class="avy-df-sub">IST · India &amp; Global Desk</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="avy-df-bottom">
+          <span>&copy; Avyukta Intellicall. All rights reserved.</span>
+          <nav class="avy-df-links" aria-label="Footer Quick Links">
+            <a href="https://www.avyukta.in/" target="_blank" rel="noopener">avyukta.in</a>
+            <a href="#matrixTable">All Services</a>
+            <a href="#ai-crm-showcase">AI CRM</a>
+            <a href="#book-demo">Book Demo</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </div>
+</section>
+
+<div class="avy-demo-modal" id="avyDemoModal" role="dialog" aria-modal="true" aria-labelledby="avyDemoModalTitle">
+  <div class="avy-demo-dialog">
+    <div class="avy-demo-modal-head">
+      <div>
+        <span class="avy-demo-modal-tag">15-Min Guided Demo</span>
+        <h3 class="avy-demo-modal-title" id="avyDemoModalTitle">Book your free Avyukta live demo</h3>
+      </div>
+      <button type="button" class="avy-demo-modal-close" onclick="avyDemoCloseModal()" aria-label="Close demo form">&times;</button>
+    </div>
+
+    <form class="avy-demo-form" id="avyDemoForm" onsubmit="return avyDemoSubmitForm(event)">
+      <div class="avy-demo-field">
+        <label for="avyDemoName">Full Name</label>
+        <input type="text" id="avyDemoName" name="name" placeholder="e.g. Rahul Sharma" required>
+      </div>
+      <div class="avy-demo-field">
+        <label for="avyDemoContact">Work Email or Phone</label>
+        <input type="text" id="avyDemoContact" name="contact" placeholder="e.g. +91 98XXXXXXXX or name@company.com" required>
+      </div>
+      <div class="avy-demo-field">
+        <label for="avyDemoProduct">Primary Focus</label>
+        <select id="avyDemoProduct" name="product">
+          <option value="Full Suite (Dialer + AI CRM + WABA)">Full Suite (Dialer + AI CRM + WABA)</option>
+          <option value="Avyukta Dialer 25.6 &amp; VoIP">Avyukta Dialer 25.6 &amp; VoIP</option>
+          <option value="AI Caller, AI Hire &amp; AI Social / BPA">AI Caller, AI Hire &amp; AI Social / BPA</option>
+          <option value="AI Camera HRMS, LMS &amp; Field Task CRM">AI Camera HRMS, LMS &amp; Field Task CRM</option>
+          <option value="E-Call URM CRM, GST Billing &amp; Ticketing">E-Call URM CRM, GST Billing &amp; Ticketing</option>
+          <option value="Meta WABA &amp; Chatbots">Meta WABA &amp; Chatbots</option>
+          <option value="Dubai &amp; MENA Enterprise Suite">Dubai &amp; MENA Enterprise Suite</option>
+          <option value="2026 AI Command &amp; 911 CAD">2026 AI Command &amp; 911 CAD</option>
+        </select>
+      </div>
+      <button type="submit" class="avy-demo-submit">Schedule 15-Minute Demo</button>
+    </form>
+
+    <div class="avy-demo-success" id="avyDemoSuccess">
+      <strong>Demo request received!</strong><br>
+      An Avyukta product specialist will reach out shortly with your 15-minute live walkthrough slot.
+    </div>
+  </div>
+</div>
+
+<script>
+  function avyDemoOpenModal() {
+    var modal = document.getElementById('avyDemoModal');
+    var form = document.getElementById('avyDemoForm');
+    var success = document.getElementById('avyDemoSuccess');
+    if (form) form.style.display = 'grid';
+    if (success) success.classList.remove('is-visible');
+    if (modal) modal.classList.add('is-open');
+  }
+
+  function avyDemoCloseModal() {
+    var modal = document.getElementById('avyDemoModal');
+    if (modal) modal.classList.remove('is-open');
+  }
+
+  function avyDemoSubmitForm(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var form = document.getElementById('avyDemoForm');
+    var success = document.getElementById('avyDemoSuccess');
+    if (form) form.style.display = 'none';
+    if (success) success.classList.add('is-visible');
+    return false;
+  }
+
+  (function initAvyDemoModal() {
+    var modal = document.getElementById('avyDemoModal');
+    if (!modal) return;
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) avyDemoCloseModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        avyDemoCloseModal();
+      }
+    });
+  })();
+</script>

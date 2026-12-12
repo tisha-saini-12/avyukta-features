@@ -1,0 +1,860 @@
+<!-- =========================================================================
+     AVYUKTA FEATURE PORTAL — INTERACTIVE AI CRM VIDEO SHOWCASE SECTION
+     Inspired by 40/60 Split Interactive Bento Layout (Outcrowd style).
+     To add your AI CRM videos: set data-video="assets/videos/your-video.mp4"
+     on each <video class="avy-aicrm-video"> below (or fill avyAiCrmVideos in JS).
+     ========================================================================= -->
+
+<style>
+  .avy-aicrm-band {
+    background:
+      radial-gradient(circle at 18% 22%, rgba(10, 170, 196, 0.14), transparent 52%),
+      radial-gradient(circle at 84% 78%, rgba(5, 127, 153, 0.11), transparent 50%),
+      linear-gradient(180deg, #eef6f9 0%, #e1f2f7 55%, #d6ecf4 100%);
+    padding: 64px 22px;
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .avy-aicrm-shell {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    background: linear-gradient(145deg, #ffffff 0%, #f5fbfd 100%);
+    border-radius: 26px;
+    padding: 26px 28px;
+    box-shadow: 0 26px 64px -24px rgba(4, 24, 36, 0.16);
+    border: 1px solid rgba(10, 170, 196, 0.14);
+  }
+
+  .avy-aicrm-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.36fr);
+    gap: 30px;
+    align-items: stretch;
+  }
+
+  /* Left 40%: Interactive Video / Preview Stage */
+  .avy-aicrm-stage {
+    position: relative;
+    min-height: 460px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e8edf2;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+  }
+
+  .avy-aicrm-pane {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.985);
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.35s;
+  }
+
+  .avy-aicrm-pane.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    z-index: 2;
+  }
+
+  /* Padded Centered Stage for Active Video (keeps top controls & bottom CTA non-overlapping) */
+  .avy-aicrm-pane.has-video {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 16px 76px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(10, 170, 196, 0.14), transparent 65%),
+      #e8edf2;
+  }
+
+  /* Video Element (Uncropped framed player cleanly sized inside stage) */
+  .avy-aicrm-video {
+    position: relative;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    z-index: 3;
+    background: #041824;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 22px 44px -16px rgba(15, 23, 42, 0.24);
+    display: none;
+  }
+
+  .avy-aicrm-pane.has-video .avy-aicrm-video {
+    display: block;
+  }
+
+  .avy-aicrm-pane.has-video .avy-aicrm-fallback {
+    display: none;
+  }
+
+  /* Top Stage Badges & Video Controls */
+  .avy-aicrm-stage-top {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .avy-aicrm-stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    color: #0b132b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  }
+
+  .avy-aicrm-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #0aaac4;
+    box-shadow: 0 0 0 3px rgba(10, 170, 196, 0.22);
+  }
+
+  .avy-aicrm-vid-controls {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+  }
+
+  .avy-aicrm-stage.active-has-video .avy-aicrm-vid-controls {
+    display: inline-flex;
+  }
+
+  .avy-aicrm-ctrl-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(6, 29, 42, 0.72);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .avy-aicrm-ctrl-btn:hover {
+    background: #057f99;
+    transform: scale(1.06);
+  }
+
+  /* Built-in Fallback Visual Stage (shown until MP4 video is provided) */
+  .avy-aicrm-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 58px 24px 86px;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(10, 170, 196, 0.12), transparent 62%),
+      #e8edf2;
+  }
+
+  .avy-aicrm-mock-frame {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+    aspect-ratio: 1 / 1;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 22px 44px -16px rgba(15, 23, 42, 0.2);
+  }
+
+  .avy-aicrm-mock-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .avy-aicrm-play-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(6, 29, 42, 0.84);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid rgba(110, 231, 242, 0.3);
+  }
+
+  .avy-aicrm-play-pill i {
+    color: #6ee7f2;
+    font-size: 10px;
+  }
+
+  /* Bottom Scrim + Split CTA Inside Stage (Matches Outcrowd Reference) */
+  .avy-aicrm-stage-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 92px;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.14), transparent);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .avy-aicrm-stage.active-has-video .avy-aicrm-stage-scrim {
+    display: none;
+  }
+
+  .avy-aicrm-stage-cta {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .avy-aicrm-demo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0b132b;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.18);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .avy-aicrm-demo-pill:hover {
+    transform: translateY(-2px);
+    background: #061d2a;
+    color: #ffffff;
+  }
+
+  .avy-aicrm-arrow-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0b132b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.18);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .avy-aicrm-arrow-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    background: #0aaac4;
+    color: #ffffff;
+  }
+
+  /* Right 60%: 3 Interactive Rows + Bottom Proof Split */
+  .avy-aicrm-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 26px;
+    padding: 6px 4px;
+  }
+
+  .avy-aicrm-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .avy-aicrm-row {
+    width: 100%;
+    border: 1px solid #d9ecf2;
+    background: #f4f9fb;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 34px minmax(145px, 0.9fr) minmax(0, 1.35fr);
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
+  }
+
+  .avy-aicrm-row:hover,
+  .avy-aicrm-row:active,
+  .avy-aicrm-row.is-active {
+    background: linear-gradient(135deg, #dff6fc 0%, #c8eff9 100%);
+    border-color: #0aaac4;
+    box-shadow: 0 12px 26px -14px rgba(5, 127, 153, 0.36);
+  }
+
+  .avy-aicrm-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .avy-aicrm-row.is-active .avy-aicrm-num {
+    border-color: #0aaac4;
+    background: #061d2a;
+    color: #ffffff;
+  }
+
+  .avy-aicrm-row-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #0b132b;
+    line-height: 1.25;
+  }
+
+  .avy-aicrm-row-desc {
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.008em;
+    color: #526077;
+  }
+
+  /* Bottom Half: Editorial Summary Left + Vivid Accent KPI Card Right */
+  .avy-aicrm-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 232px;
+    align-items: end;
+    gap: 24px;
+    padding-left: 8px;
+  }
+
+  .avy-aicrm-summary-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #057f99;
+    margin-bottom: 8px;
+  }
+
+  .avy-aicrm-summary {
+    margin: 0;
+    max-width: 330px;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: #1e293b;
+  }
+
+  .avy-aicrm-kpi {
+    min-height: 186px;
+    border-radius: 20px;
+    padding: 22px;
+    background: linear-gradient(145deg, #0cc0dc 0%, #057f99 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 20px 40px -14px rgba(5, 127, 153, 0.5);
+    transition: transform 0.25s ease;
+  }
+
+  .avy-aicrm-kpi:hover {
+    transform: translateY(-2px);
+  }
+
+  .avy-aicrm-kpi-val {
+    font-size: 2.7rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .avy-aicrm-kpi-cap {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.94);
+    max-width: 175px;
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .avy-aicrm-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .avy-aicrm-stage {
+      min-height: 360px;
+    }
+
+    .avy-aicrm-bottom {
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .avy-aicrm-band {
+      padding: 40px 14px;
+    }
+
+    .avy-aicrm-shell {
+      padding: 16px;
+      border-radius: 20px;
+    }
+
+    .avy-aicrm-stage {
+      min-height: 330px;
+      border-radius: 16px;
+    }
+
+    .avy-aicrm-pane.has-video {
+      padding: 58px 12px 72px;
+    }
+
+    .avy-aicrm-video {
+      border-radius: 12px;
+    }
+
+    .avy-aicrm-mock-frame {
+      max-width: 210px;
+    }
+
+    .avy-aicrm-row {
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 8px 12px;
+      padding: 14px;
+    }
+
+    .avy-aicrm-row-desc {
+      grid-column: 2;
+    }
+
+    .avy-aicrm-bottom {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .avy-aicrm-kpi {
+      min-height: 140px;
+    }
+  }
+</style>
+
+<section class="avy-aicrm-band" id="ai-crm-showcase" aria-label="Avyukta AI CRM Interactive Showcase">
+  <div class="avy-aicrm-shell">
+    <div class="avy-aicrm-grid">
+
+      <!-- Left 40%: Interactive AI CRM Video Stage -->
+      <div class="avy-aicrm-stage" id="avyAiCrmStage">
+
+        <div class="avy-aicrm-stage-top">
+          <span class="avy-aicrm-stage-badge">
+            <span class="avy-aicrm-live-dot" aria-hidden="true"></span>
+            <span id="avyAiCrmStageLabel">Avyukta AI CRM · Pipeline</span>
+          </span>
+          <div class="avy-aicrm-vid-controls">
+            <button type="button" class="avy-aicrm-ctrl-btn" id="avyAiCrmPlayBtn" onclick="avyAiCrmTogglePlay()" aria-label="Play or pause AI CRM video">
+              <i class="fas fa-pause"></i>
+            </button>
+            <button type="button" class="avy-aicrm-ctrl-btn" id="avyAiCrmMuteBtn" onclick="avyAiCrmToggleMute()" aria-label="Mute or unmute AI CRM video">
+              <i class="fas fa-volume-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pane 0: AI Lead & Pipeline CRM Video Slot -->
+        <div class="avy-aicrm-pane is-active" data-crm-pane="0">
+          <video class="avy-aicrm-video" data-video="assets/videos/avyukta-ai-crm-brand-film.mp4" muted loop playsinline preload="metadata" poster="assets/images/svc-crm.jpg"></video>
+          <div class="avy-aicrm-fallback">
+            <div class="avy-aicrm-mock-frame">
+              <img src="assets/images/svc-crm.jpg" alt="Avyukta AI Lead and Pipeline CRM">
+              <span class="avy-aicrm-play-pill"><i class="fas fa-play"></i> AI CRM Video Slot 01</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 1: AI Camera HRMS Video Slot -->
+        <div class="avy-aicrm-pane" data-crm-pane="1">
+          <video class="avy-aicrm-video" data-video="assets/videos/ai-camera-hrms-demo.mp4" muted loop playsinline preload="metadata" poster="assets/images/svc-ai-hrms.jpg"></video>
+          <div class="avy-aicrm-fallback">
+            <div class="avy-aicrm-mock-frame">
+              <img src="assets/images/svc-ai-hrms.jpg" alt="Avyukta AI Camera HRMS and Floor Occupancy">
+              <span class="avy-aicrm-play-pill"><i class="fas fa-play"></i> AI HRMS Video Slot 02</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 2: AI Blitz Lead Gen Video Slot -->
+        <div class="avy-aicrm-pane" data-crm-pane="2">
+          <video class="avy-aicrm-video" data-video="assets/videos/ai-blitz-lead-gen-demo.mp4" muted loop playsinline preload="metadata" poster="assets/images/svc-ai-blitz.jpg"></video>
+          <div class="avy-aicrm-fallback">
+            <div class="avy-aicrm-mock-frame">
+              <img src="assets/images/svc-ai-blitz.jpg" alt="Avyukta AI Blitz B2B Lead Generation">
+              <span class="avy-aicrm-play-pill"><i class="fas fa-play"></i> AI Blitz Video Slot 03</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="avy-aicrm-stage-scrim"></div>
+        <div class="avy-aicrm-stage-cta">
+          <a href="service-details.html?service=crm" class="avy-aicrm-demo-pill">Demo our AI CRM.</a>
+          <a href="service-details.html?service=crm" class="avy-aicrm-arrow-btn" aria-label="Explore Avyukta AI CRM">
+            <i class="fas fa-chevron-right" style="font-size: 12px;" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right 60%: 3 Interactive CRM Capability Rows + Bottom KPI Card -->
+      <div class="avy-aicrm-right">
+
+        <div class="avy-aicrm-rows" role="tablist" aria-label="Avyukta AI CRM capabilities">
+          <button
+            type="button"
+            class="avy-aicrm-row is-active"
+            role="tab"
+            aria-selected="true"
+            data-crm-tab="0"
+            onmouseenter="avyAiCrmSelect(0)"
+            onclick="avyAiCrmSelect(0)"
+          >
+            <span class="avy-aicrm-num">01</span>
+            <span class="avy-aicrm-row-title">AI Lead &amp; Pipeline CRM</span>
+            <span class="avy-aicrm-row-desc">Auto-score inbound leads, predict conversions, and unify 360° Sales, Ticketing &amp; HRMS timelines.</span>
+          </button>
+
+          <button
+            type="button"
+            class="avy-aicrm-row"
+            role="tab"
+            aria-selected="false"
+            data-crm-tab="1"
+            onmouseenter="avyAiCrmSelect(1)"
+            onclick="avyAiCrmSelect(1)"
+          >
+            <span class="avy-aicrm-num">02</span>
+            <span class="avy-aicrm-row-title">AI Camera HRMS</span>
+            <span class="avy-aicrm-row-desc">Contactless CCTV face attendance, live floor occupancy heatmaps, zero proxy &amp; automated PF/ESI payroll.</span>
+          </button>
+
+          <button
+            type="button"
+            class="avy-aicrm-row"
+            role="tab"
+            aria-selected="false"
+            data-crm-tab="2"
+            onmouseenter="avyAiCrmSelect(2)"
+            onclick="avyAiCrmSelect(2)"
+          >
+            <span class="avy-aicrm-num">03</span>
+            <span class="avy-aicrm-row-title">AI Blitz Lead Gen</span>
+            <span class="avy-aicrm-row-desc">Discover verified B2B prospects by city &amp; industry, auto-clean DND lists, and push leads to dialer in 1 click.</span>
+          </button>
+        </div>
+
+        <div class="avy-aicrm-bottom">
+          <div>
+            <div class="avy-aicrm-summary-eyebrow">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+              <span>Avyukta AI-Powered CRM</span>
+            </div>
+            <p class="avy-aicrm-summary">
+              One intelligent workspace built for modern teams — combining AI Lead CRM, AI Camera HRMS attendance, and AI Blitz lead generation.
+            </p>
+          </div>
+
+          <div class="avy-aicrm-kpi" aria-live="polite">
+            <div class="avy-aicrm-kpi-val" id="avyAiCrmKpiVal">247+</div>
+            <p class="avy-aicrm-kpi-cap" id="avyAiCrmKpiCap">
+              AI CRM tools across Sales, Ticketing, Accounts &amp; HRMS.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // OPTIONAL VIDEO MAP: Paste your .mp4 paths here (or set data-video="..." on each <video> above)
+  var avyAiCrmVideos = {
+    0: '', // e.g. 'assets/videos/crm-lead-ai.mp4'
+    1: '', // e.g. 'assets/videos/crm-waba-bot.mp4'
+    2: ''  // e.g. 'assets/videos/crm-voice-ai.mp4'
+  };
+
+  var avyAiCrmMeta = [
+    {
+      label: 'Avyukta AI CRM · Pipeline',
+      kpi: '247+',
+      caption: 'AI CRM tools across Sales, Ticketing, Accounts & HRMS.'
+    },
+    {
+      label: 'Avyukta AI CRM · AI HRMS',
+      kpi: '100%',
+      caption: 'Contactless CCTV face attendance, occupancy heatmaps & payroll sync.'
+    },
+    {
+      label: 'Avyukta AI CRM · AI Blitz',
+      kpi: '10×',
+      caption: 'Faster verified B2B lead discovery with auto DND hygiene & dialer sync.'
+    }
+  ];
+
+  var avyAiCrmCurrent = 0;
+  var avyAiCrmInView = false;
+  var avyAiCrmUserPaused = false;
+
+  function avyAiCrmIsSectionVisible() {
+    var sec = document.getElementById('ai-crm-showcase');
+    if (!sec || document.hidden) return false;
+    var rect = sec.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    if (rect.height <= 0) return false;
+    var visiblePx = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+    return visiblePx >= Math.min(rect.height, vh) * 0.2;
+  }
+
+  function avyAiCrmPauseAll() {
+    var videos = document.querySelectorAll('#ai-crm-showcase .avy-aicrm-video');
+    for (var i = 0; i < videos.length; i++) {
+      try {
+        if (!videos[i].paused) videos[i].pause();
+      } catch (e) {}
+    }
+    avyAiCrmSyncControls();
+  }
+
+  function avyAiCrmPlayActiveIfVisible() {
+    if (!avyAiCrmInView || document.hidden || avyAiCrmUserPaused) return;
+    var activePane = document.querySelector('#ai-crm-showcase .avy-aicrm-pane.is-active');
+    if (!activePane || !activePane.classList.contains('has-video')) return;
+    var vid = activePane.querySelector('.avy-aicrm-video');
+    if (!vid) return;
+    try {
+      var p = vid.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function avyAiCrmHandleViewportChange(nextVisible) {
+    var visible = typeof nextVisible === 'boolean' ? nextVisible && !document.hidden : avyAiCrmIsSectionVisible();
+    if (visible === avyAiCrmInView) return;
+    avyAiCrmInView = visible;
+    if (visible) {
+      avyAiCrmPlayActiveIfVisible();
+    } else {
+      avyAiCrmPauseAll();
+    }
+  }
+
+  (function initAvyAiCrmVideos() {
+    var panes = document.querySelectorAll('#ai-crm-showcase .avy-aicrm-pane');
+    var syncEvents = ['play', 'playing', 'pause', 'volumechange', 'loadeddata'];
+    for (var i = 0; i < panes.length; i++) {
+      var video = panes[i].querySelector('.avy-aicrm-video');
+      if (!video) continue;
+      var src = (video.getAttribute('data-video') || avyAiCrmVideos[i] || '').trim();
+      if (src) {
+        video.src = src;
+        panes[i].classList.add('has-video');
+        video.addEventListener('error', (function (pane) {
+          return function () {
+            pane.classList.remove('has-video');
+            avyAiCrmSyncControls();
+          };
+        })(panes[i]));
+        for (var e = 0; e < syncEvents.length; e++) {
+          video.addEventListener(syncEvents[e], avyAiCrmSyncControls);
+        }
+      }
+    }
+
+    var showcaseEl = document.getElementById('ai-crm-showcase');
+    if (showcaseEl && typeof IntersectionObserver === 'function') {
+      var obs = new IntersectionObserver(function (entries) {
+        for (var k = 0; k < entries.length; k++) {
+          if (entries[k].target === showcaseEl) {
+            avyAiCrmHandleViewportChange(entries[k].isIntersecting && entries[k].intersectionRatio >= 0.2);
+          }
+        }
+      }, { threshold: [0, 0.2, 0.4] });
+      obs.observe(showcaseEl);
+    }
+
+    var scrollTicking = false;
+    window.addEventListener('scroll', function () {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(function () {
+        scrollTicking = false;
+        avyAiCrmHandleViewportChange();
+      });
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        avyAiCrmInView = false;
+        avyAiCrmPauseAll();
+      } else {
+        avyAiCrmHandleViewportChange();
+      }
+    });
+
+    avyAiCrmHandleViewportChange();
+    avyAiCrmSyncControls();
+  })();
+
+  function avyAiCrmSyncControls() {
+    var stage = document.getElementById('avyAiCrmStage');
+    var activePane = document.querySelector('#ai-crm-showcase .avy-aicrm-pane.is-active');
+    var playBtn = document.getElementById('avyAiCrmPlayBtn');
+    var muteBtn = document.getElementById('avyAiCrmMuteBtn');
+    if (!stage || !activePane) return;
+
+    var hasVid = activePane.classList.contains('has-video');
+    stage.classList.toggle('active-has-video', hasVid);
+
+    if (hasVid) {
+      var vid = activePane.querySelector('.avy-aicrm-video');
+      if (vid && playBtn) {
+        playBtn.innerHTML = vid.paused ? '<i class="fas fa-play"></i>' : '<i class="fas fa-pause"></i>';
+      }
+      if (vid && muteBtn) {
+        muteBtn.innerHTML = vid.muted ? '<i class="fas fa-volume-xmark"></i>' : '<i class="fas fa-volume-high"></i>';
+      }
+    }
+  }
+
+  function avyAiCrmSelect(index) {
+    avyAiCrmCurrent = index;
+    avyAiCrmUserPaused = false;
+    avyAiCrmInView = avyAiCrmIsSectionVisible();
+    var tabs = document.querySelectorAll('#ai-crm-showcase .avy-aicrm-row');
+    var panes = document.querySelectorAll('#ai-crm-showcase .avy-aicrm-pane');
+
+    for (var i = 0; i < tabs.length; i++) {
+      var active = i === index;
+      tabs[i].classList.toggle('is-active', active);
+      tabs[i].setAttribute('aria-selected', active ? 'true' : 'false');
+    }
+
+    for (var j = 0; j < panes.length; j++) {
+      var paneActive = j === index;
+      panes[j].classList.toggle('is-active', paneActive);
+      var vid = panes[j].querySelector('.avy-aicrm-video');
+      if (vid && panes[j].classList.contains('has-video')) {
+        if (paneActive && avyAiCrmInView) {
+          try {
+            var p = vid.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          } catch (e) {}
+        } else {
+          vid.pause();
+        }
+      }
+    }
+
+    var meta = avyAiCrmMeta[index];
+    if (meta) {
+      var lbl = document.getElementById('avyAiCrmStageLabel');
+      var kpiVal = document.getElementById('avyAiCrmKpiVal');
+      var kpiCap = document.getElementById('avyAiCrmKpiCap');
+      if (lbl) lbl.textContent = meta.label;
+      if (kpiVal) kpiVal.textContent = meta.kpi;
+      if (kpiCap) kpiCap.textContent = meta.caption;
+    }
+
+    avyAiCrmSyncControls();
+  }
+
+  function avyAiCrmTogglePlay() {
+    var activePane = document.querySelector('#ai-crm-showcase .avy-aicrm-pane.is-active');
+    var vid = activePane ? activePane.querySelector('.avy-aicrm-video') : null;
+    if (!vid) return;
+    if (vid.paused) {
+      avyAiCrmUserPaused = false;
+      try {
+        var p = vid.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } catch (e) {}
+    } else {
+      avyAiCrmUserPaused = true;
+      vid.pause();
+    }
+    avyAiCrmSyncControls();
+  }
+
+  function avyAiCrmToggleMute() {
+    var activePane = document.querySelector('#ai-crm-showcase .avy-aicrm-pane.is-active');
+    var vid = activePane ? activePane.querySelector('.avy-aicrm-video') : null;
+    if (!vid) return;
+    vid.muted = !vid.muted;
+    avyAiCrmSyncControls();
+  }
+</script>

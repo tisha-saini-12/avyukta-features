@@ -1,0 +1,917 @@
+<!-- =========================================================================
+     AVYUKTA FEATURE PORTAL — DROP-IN "OUR SERVICES" MARQUEE STRIP
+     Place directly below the "Why Choose Us" section (avyukta-why-section.html).
+     Requires: Font Awesome 6.4+ & Geist / Inter (loaded automatically if absent).
+     ========================================================================= -->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  .avy-mrv-section {
+    background: #ffffff;
+    color: #0b132b;
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding: 36px 0 84px;
+    overflow: hidden;
+  }
+
+  .avy-mrv-container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Split Header (Matches Reference Screenshot) */
+  .avy-mrv-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 34px;
+  }
+
+  .avy-mrv-header-left {
+    max-width: 520px;
+  }
+
+  .avy-mrv-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .avy-mrv-sparkle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #057f99;
+    line-height: 1;
+  }
+
+  .avy-mrv-pills {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .avy-mrv-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #0b132b;
+    background: #ffffff;
+  }
+
+  .avy-mrv-pill--accent {
+    border-color: #057f99;
+    background: rgba(10, 170, 196, 0.1);
+    color: #057f99;
+    font-weight: 600;
+  }
+
+  .avy-mrv-pill + .avy-mrv-pill {
+    margin-left: -1px;
+  }
+
+  .avy-mrv-heading {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.1vw, 2.55rem);
+    font-weight: 600;
+    line-height: 1.09;
+    letter-spacing: -0.038em;
+    color: #0b132b;
+  }
+
+  .avy-mrv-highlight {
+    background: linear-gradient(120deg, #057f99 0%, #0aaac4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .avy-mrv-header-right {
+    max-width: 410px;
+    padding-top: 26px;
+  }
+
+  .avy-mrv-copy {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.58;
+    font-weight: 400;
+    color: #334155;
+    letter-spacing: -0.008em;
+  }
+
+  /* Full-Bleed Continuous Marquee Strip */
+  .avy-mrv-marquee-outer {
+    width: 100%;
+    overflow: hidden;
+    padding: 8px 0 14px;
+  }
+
+  .avy-mrv-track {
+    display: flex;
+    width: max-content;
+    animation: avyMrvScroll 76s linear infinite;
+    will-change: transform;
+  }
+
+  .avy-mrv-marquee-outer:hover .avy-mrv-track,
+  .avy-mrv-marquee-outer:focus-within .avy-mrv-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes avyMrvScroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .avy-mrv-group {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  /* Framed Inset Card + Top-Right External Link Wrapper */
+  .avy-mrv-slot {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .avy-mrv-card {
+    width: 244px;
+    height: 278px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    box-sizing: border-box;
+    box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.2);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  }
+
+  .avy-mrv-slot:hover .avy-mrv-card {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 34px -12px rgba(15, 23, 42, 0.28);
+  }
+
+  .avy-mrv-card-title {
+    margin: 0;
+    padding: 5px 34px 9px 8px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.022em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Top-Right Corner External Website Arrow Badge */
+  .avy-mrv-ext {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    z-index: 6;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .avy-mrv-slot:hover .avy-mrv-ext {
+    transform: translateY(-5px);
+  }
+
+  .avy-mrv-ext:hover {
+    transform: translateY(-5px) scale(1.12) !important;
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #041824;
+  }
+
+  .avy-mrv-card--sand + .avy-mrv-ext,
+  .avy-mrv-card--sky + .avy-mrv-ext,
+  .avy-mrv-card--yellow + .avy-mrv-ext,
+  .avy-mrv-card--mint + .avy-mrv-ext,
+  .avy-mrv-card--pink + .avy-mrv-ext,
+  .avy-mrv-card--lilac + .avy-mrv-ext {
+    background: rgba(15, 23, 42, 0.11);
+    border-color: rgba(15, 23, 42, 0.16);
+    color: #0f172a;
+  }
+
+  .avy-mrv-card--sand + .avy-mrv-ext:hover,
+  .avy-mrv-card--sky + .avy-mrv-ext:hover,
+  .avy-mrv-card--yellow + .avy-mrv-ext:hover,
+  .avy-mrv-card--mint + .avy-mrv-ext:hover,
+  .avy-mrv-card--pink + .avy-mrv-ext:hover,
+  .avy-mrv-card--lilac + .avy-mrv-ext:hover {
+    background: #041824;
+    border-color: #041824;
+    color: #ffffff;
+  }
+
+  /* Frame Palettes (Contrast-Paired Text & Frame) */
+  .avy-mrv-card--brown   { background: #5c2d16; color: #ffffff; }
+  .avy-mrv-card--indigo  { background: #5c6bf2; color: #ffffff; }
+  .avy-mrv-card--sand    { background: #e6c29f; color: #2b1b0e; }
+  .avy-mrv-card--coral   { background: #ff6b4a; color: #ffffff; }
+  .avy-mrv-card--sky     { background: #73b3ec; color: #0a2239; }
+  .avy-mrv-card--yellow  { background: #f2d249; color: #2a2105; }
+  .avy-mrv-card--teal    { background: #057f99; color: #ffffff; }
+  .avy-mrv-card--mint    { background: #8bf0ba; color: #05331e; }
+  .avy-mrv-card--plum    { background: #4b0c2e; color: #ffffff; }
+  .avy-mrv-card--pink    { background: #fbc4e2; color: #4b0c2e; }
+  .avy-mrv-card--navy    { background: #102a43; color: #ffffff; }
+  .avy-mrv-card--lilac   { background: #ddd6fe; color: #2e1065; }
+
+  /* Inset Rounded Visual Container */
+  .avy-mrv-media {
+    position: relative;
+    flex: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f8fafc;
+    color: #0f172a;
+  }
+
+  .avy-mrv-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    transition: transform 0.35s ease;
+  }
+
+  .avy-mrv-card:hover .avy-mrv-img {
+    transform: scale(1.04);
+  }
+
+  /* Clean Built-in Product Mockup Inside Inset Box (Covered automatically if <img> added) */
+  .avy-mrv-mock {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
+  }
+
+  .avy-mrv-mock-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .avy-mrv-mock-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    background: #0b132b;
+    color: #ffffff;
+  }
+
+  .avy-mrv-card--brown .avy-mrv-mock-icon  { background: #5c2d16; }
+  .avy-mrv-card--indigo .avy-mrv-mock-icon { background: #5c6bf2; }
+  .avy-mrv-card--sand .avy-mrv-mock-icon   { background: #78481d; }
+  .avy-mrv-card--coral .avy-mrv-mock-icon  { background: #e84c2a; }
+  .avy-mrv-card--sky .avy-mrv-mock-icon    { background: #0f4c81; }
+  .avy-mrv-card--yellow .avy-mrv-mock-icon { background: #9a6e04; }
+  .avy-mrv-card--teal .avy-mrv-mock-icon   { background: #057f99; }
+  .avy-mrv-card--mint .avy-mrv-mock-icon   { background: #05663a; }
+  .avy-mrv-card--plum .avy-mrv-mock-icon   { background: #4b0c2e; }
+  .avy-mrv-card--pink .avy-mrv-mock-icon   { background: #831843; }
+  .avy-mrv-card--navy .avy-mrv-mock-icon   { background: #102a43; }
+  .avy-mrv-card--lilac .avy-mrv-mock-icon  { background: #5b21b6; }
+
+  .avy-mrv-mock-tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+  }
+
+  .avy-mrv-mock-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .avy-mrv-mock-list li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #1e293b;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    padding: 6px 8px;
+  }
+
+  .avy-mrv-mock-list i {
+    color: #057f99;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .avy-mrv-mock-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #475569;
+    padding-top: 2px;
+  }
+
+  /* Responsive & Reduced Motion */
+  @media (max-width: 900px) {
+    .avy-mrv-header {
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .avy-mrv-header-right {
+      padding-top: 0;
+      max-width: 540px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .avy-mrv-section {
+      padding: 24px 0 60px;
+    }
+
+    .avy-mrv-card {
+      width: 222px;
+      height: 258px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .avy-mrv-marquee-outer {
+      overflow-x: auto;
+    }
+    .avy-mrv-track {
+      animation: none;
+      padding: 0 20px;
+    }
+    .avy-mrv-group--clone {
+      display: none;
+    }
+  }
+</style>
+
+<section class="avy-mrv-section" aria-label="Our Products and Platform Ecosystem">
+  <div class="avy-mrv-container">
+    <div class="avy-mrv-header">
+      <div class="avy-mrv-header-left">
+        <div class="avy-mrv-eyebrow">
+          <span class="avy-mrv-sparkle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+          </span>
+          <span class="avy-mrv-pills">
+            <span class="avy-mrv-pill">Our</span>
+            <span class="avy-mrv-pill avy-mrv-pill--accent">Products</span>
+          </span>
+        </div>
+        <h2 class="avy-mrv-heading">
+          Explore our complete<br>
+          <span class="avy-mrv-highlight">Avyukta products</span>
+        </h2>
+      </div>
+
+      <div class="avy-mrv-header-right">
+        <p class="avy-mrv-copy">
+          Every Avyukta product in one unified stack — Predictive Dialer 25.6, AI Caller, Meta WABA, AI Hire, AI Camera HRMS, AI Blitz, Cloud VoIP, and Sales CRM built for fast scaling.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Continuous Edge-to-Edge Horizontal Marquee -->
+  <div class="avy-mrv-marquee-outer">
+    <div class="avy-mrv-track" id="avyMrvTrack">
+      <div class="avy-mrv-group" id="avyMrvGroup">
+
+        <!-- 1. Predictive Dialer -->
+        <div class="avy-mrv-slot" data-mrv-key="dialer">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--brown" onclick="return avyMrvPick('dialer', 'Predictive');">
+          <h3 class="avy-mrv-card-title">Predictive Dialer</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-dialer.jpg" alt="Predictive Dialer" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-phone-volume"></i></span>
+                <span class="avy-mrv-mock-tag">Dialer 25.6</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>Predictive &amp; Progressive</li>
+                <li><i class="fas fa-check"></i>Whisper, Barge &amp; Snoop</li>
+                <li><i class="fas fa-check"></i>TRAI / US / UK DND</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Outbound &amp; Blended</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Predictive Dialer website" aria-label="Open Predictive Dialer website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 2. 24x7 AI Caller -->
+        <div class="avy-mrv-slot" data-mrv-key="ai-caller">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--indigo" onclick="return avyMrvPick('dialer', 'AI');">
+          <h3 class="avy-mrv-card-title">24×7 AI Caller</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-ai-caller.jpg" alt="24x7 AI Caller" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-robot"></i></span>
+                <span class="avy-mrv-mock-tag">Voice AI</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>40+ Languages &amp; Accents</li>
+                <li><i class="fas fa-check"></i>No-Code Visual Flow</li>
+                <li><i class="fas fa-check"></i>Transcripts &amp; Sentiment</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Inbound &amp; Outbound</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://ai.avyukta.in/" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit AI Caller website" aria-label="Open AI Caller website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 3. Meta & WABA Suite -->
+        <div class="avy-mrv-slot" data-mrv-key="waba">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--sand" onclick="return avyMrvPick('crm', 'WhatsApp');">
+          <h3 class="avy-mrv-card-title">Meta &amp; WABA Suite</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-meta-waba.jpg" alt="Meta and WABA Suite" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fab fa-whatsapp"></i></span>
+                <span class="avy-mrv-mock-tag">Omnichannel</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>Official Meta WABA API</li>
+                <li><i class="fas fa-check"></i>FB &amp; IG Ad Lead Sync</li>
+                <li><i class="fas fa-check"></i>Tier-1 Bots &amp; RCS</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>CRM Chat Logging</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://meta.avyukta.in/" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Meta WABA website" aria-label="Open Meta WABA website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 4. Avyukta AI Hire -->
+        <div class="avy-mrv-slot" data-mrv-key="ai-hire">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--coral" onclick="return avyMrvPick('crm', 'Recruitment');">
+          <h3 class="avy-mrv-card-title">Avyukta AI Hire</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-ai-hire.jpg" alt="Avyukta AI Hire" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-user-check"></i></span>
+                <span class="avy-mrv-mock-tag">Stage 1</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>AI Video Interviews</li>
+                <li><i class="fas fa-check"></i>Anti-Cheat Proctoring</li>
+                <li><i class="fas fa-check"></i>Auto Top-5% Scoring</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Smart Recruitment</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://hireai.avyukta.in/" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Avyukta AI Hire website" aria-label="Open Avyukta AI Hire website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 5. AI Camera HRMS -->
+        <div class="avy-mrv-slot" data-mrv-key="ai-hrms">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--sky" onclick="return avyMrvPick('crm', 'Attendance');">
+          <h3 class="avy-mrv-card-title">AI Camera HRMS</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-ai-hrms.jpg" alt="AI Camera HRMS" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-video"></i></span>
+                <span class="avy-mrv-mock-tag">Vision AI</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>CCTV Face Attendance</li>
+                <li><i class="fas fa-check"></i>Live Floor Occupancy</li>
+                <li><i class="fas fa-check"></i>Payroll, PF &amp; Tasks</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Zero Proxy Biometric</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/our-services.php" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit AI Camera HRMS website" aria-label="Open AI Camera HRMS website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 6. AI Blitz Lead Gen -->
+        <div class="avy-mrv-slot" data-mrv-key="ai-blitz">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--yellow" onclick="return avyMrvPick('crm', 'Lead');">
+          <h3 class="avy-mrv-card-title">AI Blitz Lead Gen</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-ai-blitz.jpg" alt="AI Blitz Lead Generation" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-bolt"></i></span>
+                <span class="avy-mrv-mock-tag">Auto Leads</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>City &amp; Sector Discovery</li>
+                <li><i class="fas fa-check"></i>1-Click Push to Dialer</li>
+                <li><i class="fas fa-check"></i>DND Hygiene &amp; ROI</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>B2B Lead Pipeline</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://uatleads.clouddialer.in/" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit AI Blitz website" aria-label="Open AI Blitz website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 7. AI AMD & Dead Air -->
+        <div class="avy-mrv-slot" data-mrv-key="ai-amd">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--teal" onclick="return avyMrvPick('dialer', 'AMD');">
+          <h3 class="avy-mrv-card-title">AI AMD &amp; Dead Air</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-ai-amd.svg" alt="AI AMD and Dead Air Filtration" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-wave-square"></i></span>
+                <span class="avy-mrv-mock-tag">95% Acc.</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>AI Answering Detection</li>
+                <li><i class="fas fa-check"></i>Dead-Air Filtration</li>
+                <li><i class="fas fa-check"></i>Live Human Connects</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Higher Talk-Time</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/features/" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit AI AMD website" aria-label="Open AI AMD website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 8. Cloud VoIP & SIP -->
+        <div class="avy-mrv-slot" data-mrv-key="voip">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--mint" onclick="return avyMrvPick('dialer', 'DID');">
+          <h3 class="avy-mrv-card-title">Cloud VoIP &amp; SIP</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-voip.svg" alt="Cloud VoIP and SIP" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-globe"></i></span>
+                <span class="avy-mrv-mock-tag">Global</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>India, Dubai &amp; A2Z VoIP</li>
+                <li><i class="fas fa-check"></i>SIP, PRI &amp; GSM Trunks</li>
+                <li><i class="fas fa-check"></i>Local DIDs &amp; Toll-Free</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Cloud &amp; On-Premise</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://dialerindia.com/" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Cloud VoIP website" aria-label="Open Cloud VoIP website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 9. Sales & URM CRM -->
+        <div class="avy-mrv-slot" data-mrv-key="crm">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--plum" onclick="return avyMrvPick('crm', '');">
+          <h3 class="avy-mrv-card-title">Sales &amp; URM CRM</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-crm.jpg" alt="Sales and URM CRM" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-diagram-project"></i></span>
+                <span class="avy-mrv-mock-tag">247 Tools</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>Number Masking &amp; OTP</li>
+                <li><i class="fas fa-check"></i>Zoho &amp; Salesforce API</li>
+                <li><i class="fas fa-check"></i>Google Sheets Two-Way</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>360° Lead Timeline</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://avyuktacrm.com/" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Avyukta CRM website" aria-label="Open Avyukta CRM website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 10. Inbound ACD & IVR -->
+        <div class="avy-mrv-slot" data-mrv-key="acd-ivr">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--pink" onclick="return avyMrvPick('dialer', 'IVR');">
+          <h3 class="avy-mrv-card-title">Inbound ACD &amp; IVR</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-ivr.jpg" alt="Inbound ACD and IVR" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-sitemap"></i></span>
+                <span class="avy-mrv-mock-tag">Routing</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>Multi-Tree &amp; Visual IVR</li>
+                <li><i class="fas fa-check"></i>ANI / DNIS Skill Queue</li>
+                <li><i class="fas fa-check"></i>Press-1 Outbound IVR</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Smart Call Flow</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/our-services.php" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Inbound ACD and IVR website" aria-label="Open Inbound ACD and IVR website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 11. Truecaller Verified -->
+        <div class="avy-mrv-slot" data-mrv-key="truecaller">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--navy" onclick="return avyMrvPick('dialer', 'CallerID');">
+          <h3 class="avy-mrv-card-title">Truecaller Verified</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-truecaller.jpg" alt="Truecaller Verified Caller ID" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-shield-halved"></i></span>
+                <span class="avy-mrv-mock-tag">CNAM ID</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>Verified Brand Name</li>
+                <li><i class="fas fa-check"></i>Call Reason Context</li>
+                <li><i class="fas fa-check"></i>Higher Answer Rates</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Trusted Caller ID</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/our-services.php" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Truecaller Verified website" aria-label="Open Truecaller Verified website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 12. Billing, Tickets & 911 -->
+        <div class="avy-mrv-slot" data-mrv-key="billing-911">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--lilac" onclick="return avyMrvPick('crm', 'Ticketing');">
+          <h3 class="avy-mrv-card-title">Billing, Tickets &amp; 911</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-billing-911.jpg" alt="Billing, Ticketing and 911 Suite" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-file-invoice"></i></span>
+                <span class="avy-mrv-mock-tag">Enterprise</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>GST Quotes &amp; SoA Ledger</li>
+                <li><i class="fas fa-check"></i>L1/L2 Ticketing &amp; SLA</li>
+                <li><i class="fas fa-check"></i>2026 Command &amp; 911 CAD</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>WebRTC &amp; Mobile App</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/2026" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Billing and 911 website" aria-label="Open Billing and 911 website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 13. AI LMS & Payroll -->
+        <div class="avy-mrv-slot" data-mrv-key="ai-lms">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--indigo" onclick="return avyMrvPick('crm', 'AI LMS');">
+          <h3 class="avy-mrv-card-title">AI LMS &amp; Payroll</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-ai-lms.jpg" alt="Avyukta AI LMS and Payroll" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-graduation-cap"></i></span>
+                <span class="avy-mrv-mock-tag">Stage 2</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>Interactive AI SOP Training</li>
+                <li><i class="fas fa-check"></i>Digital Employee Dossier</li>
+                <li><i class="fas fa-check"></i>PF / ESI &amp; Monthly Payroll</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Onboarding &amp; Payroll</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/crm" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Avyukta AI LMS and Payroll website" aria-label="Open Avyukta AI LMS and Payroll website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 14. HRMS & Task GPS CRM -->
+        <div class="avy-mrv-slot" data-mrv-key="hrms-task">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--teal" onclick="return avyMrvPick('crm', 'Task CRM');">
+          <h3 class="avy-mrv-card-title">HRMS &amp; Task GPS CRM</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-hrms-task.jpg" alt="HRMS and Staff Task GPS CRM" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-list-check"></i></span>
+                <span class="avy-mrv-mock-tag">From ₹200/seat</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>Daily Tasks, EOD &amp; KRA</li>
+                <li><i class="fas fa-check"></i>Field Team GPS &amp; Call Logs</li>
+                <li><i class="fas fa-check"></i>Shifts, Leaves &amp; Occupancy</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Stage 3 Workforce</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/mobile-app" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit HRMS and Staff Task GPS CRM website" aria-label="Open HRMS and Staff Task GPS CRM website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 15. Avyukta AI Social -->
+        <div class="avy-mrv-slot" data-mrv-key="ai-social">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--coral" onclick="return avyMrvPick('crm', 'AI Social');">
+          <h3 class="avy-mrv-card-title">Avyukta AI Social</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-ai-social.jpg" alt="Avyukta AI Social Marketing Suite" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-hashtag"></i></span>
+                <span class="avy-mrv-mock-tag">From ₹6k/mo</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>AI Reels &amp; Ad Creatives</li>
+                <li><i class="fas fa-check"></i>Meta &amp; Google Ad Sync</li>
+                <li><i class="fas fa-check"></i>Instant Lead Form Capture</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Stage 6 Ad Automation</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/promotions" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Avyukta AI Social website" aria-label="Open Avyukta AI Social website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 16. AI Process Automation -->
+        <div class="avy-mrv-slot" data-mrv-key="ai-bpa">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--plum" onclick="return avyMrvPick('crm', 'BPA');">
+          <h3 class="avy-mrv-card-title">AI Process Automation</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-ai-bpa.jpg" alt="AI Business Process Automation BPA" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-gears"></i></span>
+                <span class="avy-mrv-mock-tag">From ₹9k/mo</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>Web, IndiaMART &amp; Meta Sync</li>
+                <li><i class="fas fa-check"></i>WhatsApp &amp; RCS Auto-Reply</li>
+                <li><i class="fas fa-check"></i>Zero-Leak Lead Routing</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Stage 7 BPA Workflows</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/crm" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit AI Process Automation BPA website" aria-label="Open AI Process Automation BPA website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 17. Dubai & MENA Suite -->
+        <div class="avy-mrv-slot" data-mrv-key="dubai">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--sand" onclick="return avyMrvPick('crm', 'Dubai');">
+          <h3 class="avy-mrv-card-title">Dubai &amp; MENA Suite</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-dubai.jpg" alt="Dubai and MENA Enterprise Telephony Suite" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-building-columns"></i></span>
+                <span class="avy-mrv-mock-tag">Stage 12 • UAE</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>UAE &amp; MENA Cloud Voice</li>
+                <li><i class="fas fa-check"></i>Arabic / English Voice AI</li>
+                <li><i class="fas fa-check"></i>AED / USD / INR Billing</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Regional MENA Desk</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/dubai" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Dubai and MENA Enterprise Suite website" aria-label="Open Dubai and MENA Enterprise Suite website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+        <!-- 18. Accounts & GST Billing -->
+        <div class="avy-mrv-slot" data-mrv-key="accounts-billing">
+        <a href="#matrixTable" class="avy-mrv-card avy-mrv-card--mint" onclick="return avyMrvPick('crm', 'Accounts');">
+          <h3 class="avy-mrv-card-title">Accounts &amp; GST Billing</h3>
+          <div class="avy-mrv-media">
+            <img src="assets/images/svc-accounts-billing.jpg" alt="Accounts and GST Billing CRM" class="avy-mrv-img" onerror="this.style.display='none'">
+            <div class="avy-mrv-mock" aria-hidden="true">
+              <div class="avy-mrv-mock-top">
+                <span class="avy-mrv-mock-icon"><i class="fas fa-file-invoice-dollar"></i></span>
+                <span class="avy-mrv-mock-tag">Stage 14</span>
+              </div>
+              <ul class="avy-mrv-mock-list">
+                <li><i class="fas fa-check"></i>1-Click GST Proformas</li>
+                <li><i class="fas fa-check"></i>Customer SoA &amp; Ledgers</li>
+                <li><i class="fas fa-check"></i>Inventory &amp; Reseller Ops</li>
+              </ul>
+              <div class="avy-mrv-mock-foot"><span>Stage 14 Finance CRM</span><span>↗</span></div>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.avyukta.in/crmpricing" target="_blank" rel="noopener noreferrer" class="avy-mrv-ext" title="Visit Accounts and GST Billing CRM website" aria-label="Open Accounts and GST Billing CRM website"><svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6"/><path d="M7 6h7v7"/></svg></a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Central map for each marquee card's external product website (easy 1-line edits)
+  var AVY_MRV_EXT_URLS = {
+    dialer: 'https://www.avyukta.in/',
+    'ai-caller': 'https://ai.avyukta.in/',
+    waba: 'https://meta.avyukta.in/',
+    'ai-hire': 'https://hireai.avyukta.in/',
+    'ai-hrms': 'https://www.avyukta.in/our-services.php',
+    'ai-blitz': 'https://uatleads.clouddialer.in/',
+    'ai-amd': 'https://www.avyukta.in/features/',
+    voip: 'https://dialerindia.com/',
+    crm: 'https://avyuktacrm.com/',
+    'acd-ivr': 'https://www.avyukta.in/our-services.php',
+    truecaller: 'https://www.avyukta.in/truecaller',
+    'billing-911': 'https://www.avyukta.in/2026',
+    'ai-lms': 'https://www.avyukta.in/crm',
+    'hrms-task': 'https://www.avyukta.in/mobile-app',
+    'ai-social': 'https://www.avyukta.in/promotions',
+    'ai-bpa': 'https://www.avyukta.in/crm',
+    dubai: 'https://www.avyukta.in/dubai',
+    'accounts-billing': 'https://www.avyukta.in/crmpricing'
+  };
+
+  // Apply URLs + clone the 18-card group once for seamless infinite marquee loop
+  (function initAvyMarquee() {
+    var track = document.getElementById('avyMrvTrack');
+    var group = document.getElementById('avyMrvGroup');
+    if (!track || !group || track.querySelector('.avy-mrv-group--clone')) return;
+    var slots = group.querySelectorAll('.avy-mrv-slot[data-mrv-key]');
+    for (var s = 0; s < slots.length; s++) {
+      var k = slots[s].getAttribute('data-mrv-key');
+      var extLink = slots[s].querySelector('.avy-mrv-ext');
+      if (extLink && AVY_MRV_EXT_URLS[k]) {
+        extLink.setAttribute('href', AVY_MRV_EXT_URLS[k]);
+      }
+    }
+    var clone = group.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.classList.add('avy-mrv-group--clone');
+    clone.setAttribute('aria-hidden', 'true');
+    // Remove duplicate ids inside clone if any and make clone links non-tabbable
+    var links = clone.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute('tabindex', '-1');
+    }
+    track.appendChild(clone);
+  })();
+
+  function avyMrvPick(productChoice, queryText) {
+    if (typeof avyHeroSelectCard === 'function') {
+      return avyHeroSelectCard(productChoice, queryText);
+    }
+    return true;
+  }
+</script>

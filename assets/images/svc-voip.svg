@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bgVoip" cx="50%" cy="44%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF8F5"/>
+    </radialGradient>
+    <radialGradient id="globeSphere" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </radialGradient>
+    <linearGradient id="cloudMint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#A7F3D0"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="dropVoip" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bgVoip)"/>
+  <ellipse cx="200" cy="332" rx="105" ry="16" fill="#1E3A8A" fill-opacity="0.1"/>
+
+  <!-- 3D Globe -->
+  <g filter="url(#dropVoip)">
+    <circle cx="200" cy="236" r="88" fill="url(#globeSphere)"/>
+    <!-- Latitude / Longitude Curves -->
+    <ellipse cx="200" cy="236" rx="44" ry="88" stroke="#DBEAFE" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+    <ellipse cx="200" cy="236" rx="88" ry="30" stroke="#DBEAFE" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+    <path d="M132 184c36 22 100 22 136 0" stroke="#DBEAFE" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+    <!-- Global SIP Arcs -->
+    <path d="M142 228c38-52 88-58 124-12" stroke="#6EE7B7" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>
+    <circle cx="142" cy="228" r="8" fill="#6EE7B7" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="266" cy="216" r="8" fill="#6EE7B7" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="204" cy="264" r="7" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+
+  <!-- Floating Translucent Mint-Teal Cloud Above Globe -->
+  <g filter="url(#dropVoip)">
+    <path d="M128 148h138c21 0 38-16.5 38-37 0-19.5-15-35.5-34-37-6.5-26-30-45-58-45-31 0-56.5 23-60 53-19 2.5-34 19-34 38.5 0 15.2 9.5 27.5 10 27.5z" transform="translate(0, 18)" fill="url(#cloudMint)"/>
+    <circle cx="202" cy="118" r="18" fill="#064E3B" fill-opacity="0.16"/>
+    <path d="M196 112c2-2 5-2 7 0l3 3c1.5 1.5 1.5 4 0 5.5l-1 1c3 4 6.5 7.5 10.5 10.5l1-1c1.5-1.5 4-1.5 5.5 0l3 3c2 2 2 5 0 7-3.5 3.5-9.5 4.5-15 1.5-10-5.5-18.5-14-24-24-3-5.5-2-11.5 1.5-15l7.5 7.5z" fill="#065F46"/>
+  </g>
+</svg>
