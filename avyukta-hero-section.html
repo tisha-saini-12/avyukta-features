@@ -790,12 +790,15 @@
     }
 
     .avy-hero-dd-menu {
+      top: 52px;
       left: 0;
+      right: 0;
       transform: none;
       width: 100%;
-      max-height: 62vh;
+      max-height: 58vh;
       overflow-y: auto;
       padding: 12px;
+      z-index: 60;
     }
 
     .avy-hero-dd-grid {
@@ -817,11 +820,18 @@
     }
 
     .avy-bento-card--tall {
-      min-height: 350px;
+      min-height: 290px;
     }
 
     .avy-bento-card--medium {
-      min-height: 240px;
+      min-height: 215px;
+    }
+
+    .avy-stat-card {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 12px 16px;
+      padding: 14px 16px;
     }
 
     .avy-card-placeholder {
@@ -1855,7 +1865,7 @@
 
         <!-- Card 1: Predictive Dialer 25.6 -->
         <a href="#matrixTable" class="avy-svc-card avy-svc-card--plum" data-index="0"
-          onmouseenter="avySvcScheduleExpand(0)" onfocus="avySvcExpand(0)" onblur="avySvcScheduleCollapse()"
+          onmouseenter="avySvcScheduleExpand(0)" onfocus="if (window.innerWidth > 960) avySvcExpand(0)" onblur="avySvcScheduleCollapse()"
           onclick="return avySvcCardClick(event, 0, 'dialer', '');">
           <div class="avy-svc-card-content">
             <div>
@@ -1903,7 +1913,7 @@
 
         <!-- Card 2: AI Voice & Automation -->
         <a href="#matrixTable" class="avy-svc-card avy-svc-card--pink" data-index="1"
-          onmouseenter="avySvcScheduleExpand(1)" onfocus="avySvcExpand(1)" onblur="avySvcScheduleCollapse()"
+          onmouseenter="avySvcScheduleExpand(1)" onfocus="if (window.innerWidth > 960) avySvcExpand(1)" onblur="avySvcScheduleCollapse()"
           onclick="return avySvcCardClick(event, 1, 'dialer', 'AI');">
           <div class="avy-svc-card-content">
             <div>
@@ -1950,7 +1960,7 @@
 
         <!-- Card 3: Cloud VoIP & IP-PBX -->
         <a href="#matrixTable" class="avy-svc-card avy-svc-card--cobalt" data-index="2"
-          onmouseenter="avySvcScheduleExpand(2)" onfocus="avySvcExpand(2)" onblur="avySvcScheduleCollapse()"
+          onmouseenter="avySvcScheduleExpand(2)" onfocus="if (window.innerWidth > 960) avySvcExpand(2)" onblur="avySvcScheduleCollapse()"
           onclick="return avySvcCardClick(event, 2, 'dialer', 'IVR');">
           <div class="avy-svc-card-content">
             <div>
@@ -1997,7 +2007,7 @@
 
         <!-- Card 4: E-Call CRM & WABA -->
         <a href="#matrixTable" class="avy-svc-card avy-svc-card--mint" data-index="3"
-          onmouseenter="avySvcScheduleExpand(3)" onfocus="avySvcExpand(3)" onblur="avySvcScheduleCollapse()"
+          onmouseenter="avySvcScheduleExpand(3)" onfocus="if (window.innerWidth > 960) avySvcExpand(3)" onblur="avySvcScheduleCollapse()"
           onclick="return avySvcCardClick(event, 3, 'crm', '');">
           <div class="avy-svc-card-content">
             <div>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Preview — Avyukta Features Hero, Why Choose Us &amp; Our Services</title>
+  <title>Avyukta Intellicall — Predictive Dialer, AI Voice &amp; E-Call CRM Features</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23041824'/%3E%3Cpath d='M8 17v-1a8 8 0 0 1 16 0v1' stroke='%230aaac4' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,6 +240,7 @@
       opacity: 0;
       margin-top: -6px;
     }
+
     to {
       opacity: 1;
       margin-top: 0;
@@ -285,7 +286,7 @@
     min-width: 0;
   }
 
-  .avy-hero-dd-group + .avy-hero-dd-group {
+  .avy-hero-dd-group+.avy-hero-dd-group {
     border-left: 1px solid #eef2f6;
     padding-left: 14px;
   }
@@ -789,7 +790,7 @@
       gap: 14px 16px;
     }
 
-    .avy-hero-dd-group + .avy-hero-dd-group {
+    .avy-hero-dd-group+.avy-hero-dd-group {
       border-left: none;
       padding-left: 0;
     }
@@ -823,12 +824,15 @@
     }
 
     .avy-hero-dd-menu {
+      top: 52px;
       left: 0;
+      right: 0;
       transform: none;
       width: 100%;
-      max-height: 62vh;
+      max-height: 58vh;
       overflow-y: auto;
       padding: 12px;
+      z-index: 60;
     }
 
     .avy-hero-dd-grid {
@@ -850,11 +854,18 @@
     }
 
     .avy-bento-card--tall {
-      min-height: 350px;
+      min-height: 290px;
     }
 
     .avy-bento-card--medium {
-      min-height: 240px;
+      min-height: 215px;
+    }
+
+    .avy-stat-card {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 12px 16px;
+      padding: 14px 16px;
     }
 
     .avy-card-placeholder {
@@ -923,10 +934,11 @@
             <option value="deploy">Cloud, On-Premise &amp; WFH Plans</option>
             <option value="command-911">2026 AI Command &amp; 911 CAD</option>
           </select>
-          <button type="button" class="avy-hero-select-btn" id="avyHeroDropdownBtn"
-            aria-haspopup="listbox" aria-expanded="false" onclick="avyHeroToggleDd(event)">
+          <button type="button" class="avy-hero-select-btn" id="avyHeroDropdownBtn" aria-haspopup="listbox"
+            aria-expanded="false" onclick="avyHeroToggleDd(event)">
             <span class="avy-hero-select-lbl" id="avyHeroDropdownLbl">All Services</span>
-            <svg class="avy-hero-select-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="avy-hero-select-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
@@ -942,7 +954,8 @@
 
       <!-- Custom Clean Popover Opening Strictly Below Search Bar -->
       <div class="avy-hero-dd-menu" id="avyHeroDdMenu" role="listbox" aria-label="Select Avyukta Service">
-        <button type="button" class="avy-hero-dd-all is-active" data-val="all" onclick="avyHeroPickService('all', 'All Services')">
+        <button type="button" class="avy-hero-dd-all is-active" data-val="all"
+          onclick="avyHeroPickService('all', 'All Services')">
           <span>All Services &amp; Products</span>
           <i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i>
         </button>
@@ -950,42 +963,90 @@
         <div class="avy-hero-dd-grid">
           <div class="avy-hero-dd-group">
             <div class="avy-hero-dd-heading">Dialer &amp; Voice Solutions</div>
-            <button type="button" class="avy-hero-dd-opt" data-val="dialer" onclick="avyHeroPickService('dialer', 'Predictive Dialer 25.6')"><span>Predictive Dialer 25.6</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="acd-ivr" onclick="avyHeroPickService('acd-ivr', 'Inbound ACD & Multi-Level IVR')"><span>Inbound ACD &amp; Multi-Level IVR</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="obd" onclick="avyHeroPickService('obd', 'Voice Broadcasting (OBD)')"><span>Voice Broadcasting (OBD)</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="cloud-numbers" onclick="avyHeroPickService('cloud-numbers', 'Virtual & Toll-Free Numbers')"><span>Virtual &amp; Toll-Free Numbers</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="dialer"
+              onclick="avyHeroPickService('dialer', 'Predictive Dialer 25.6')"><span>Predictive Dialer 25.6</span><i
+                class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="acd-ivr"
+              onclick="avyHeroPickService('acd-ivr', 'Inbound ACD & Multi-Level IVR')"><span>Inbound ACD &amp;
+                Multi-Level IVR</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="obd"
+              onclick="avyHeroPickService('obd', 'Voice Broadcasting (OBD)')"><span>Voice Broadcasting (OBD)</span><i
+                class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="cloud-numbers"
+              onclick="avyHeroPickService('cloud-numbers', 'Virtual & Toll-Free Numbers')"><span>Virtual &amp; Toll-Free
+                Numbers</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
           </div>
 
           <div class="avy-hero-dd-group">
             <div class="avy-hero-dd-heading">AI &amp; Smart Automation</div>
-            <button type="button" class="avy-hero-dd-opt" data-val="ai" onclick="avyHeroPickService('ai', '24×7 AI Caller & Voice Bot')"><span>24×7 AI Caller &amp; Voice Bot</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="ai-amd" onclick="avyHeroPickService('ai-amd', 'AI AMD & Dead-Air Filter')"><span>AI AMD &amp; Dead-Air Filter</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="ai-hire" onclick="avyHeroPickService('ai-hire', 'Avyukta AI Hire (Recruitment)')"><span>Avyukta AI Hire (Recruitment)</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="ai-hrms" onclick="avyHeroPickService('ai-hrms', 'AI Camera HRMS & Occupancy')"><span>AI Camera HRMS &amp; Occupancy</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="ai-blitz" onclick="avyHeroPickService('ai-blitz', 'AI Blitz Lead Generation')"><span>AI Blitz Lead Generation</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="ai-social" onclick="avyHeroPickService('ai-social', 'Avyukta AI Social Marketing')"><span>Avyukta AI Social Marketing</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="ai-bpa" onclick="avyHeroPickService('ai-bpa', 'AI Process Automation (BPA)')"><span>AI Process Automation (BPA)</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai"
+              onclick="avyHeroPickService('ai', '24×7 AI Caller & Voice Bot')"><span>24×7 AI Caller &amp; Voice
+                Bot</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-amd"
+              onclick="avyHeroPickService('ai-amd', 'AI AMD & Dead-Air Filter')"><span>AI AMD &amp; Dead-Air
+                Filter</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-hire"
+              onclick="avyHeroPickService('ai-hire', 'Avyukta AI Hire (Recruitment)')"><span>Avyukta AI Hire
+                (Recruitment)</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-hrms"
+              onclick="avyHeroPickService('ai-hrms', 'AI Camera HRMS & Occupancy')"><span>AI Camera HRMS &amp;
+                Occupancy</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-blitz"
+              onclick="avyHeroPickService('ai-blitz', 'AI Blitz Lead Generation')"><span>AI Blitz Lead
+                Generation</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-social"
+              onclick="avyHeroPickService('ai-social', 'Avyukta AI Social Marketing')"><span>Avyukta AI Social
+                Marketing</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-bpa"
+              onclick="avyHeroPickService('ai-bpa', 'AI Process Automation (BPA)')"><span>AI Process Automation
+                (BPA)</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
           </div>
 
           <div class="avy-hero-dd-group">
             <div class="avy-hero-dd-heading">CRM &amp; Messaging</div>
-            <button type="button" class="avy-hero-dd-opt" data-val="crm" onclick="avyHeroPickService('crm', 'E-Call URM & Sales CRM')"><span>E-Call URM &amp; Sales CRM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="waba" onclick="avyHeroPickService('waba', 'Meta WABA (WhatsApp API)')"><span>Meta WABA (WhatsApp API)</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="ai-lms" onclick="avyHeroPickService('ai-lms', 'Avyukta AI LMS & Payroll')"><span>Avyukta AI LMS &amp; Payroll</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="hrms-task" onclick="avyHeroPickService('hrms-task', 'HRMS & Staff Task GPS CRM')"><span>HRMS &amp; Staff Task GPS CRM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="accounts-billing" onclick="avyHeroPickService('accounts-billing', 'Accounts & GST Billing CRM')"><span>Accounts &amp; GST Billing CRM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="helpdesk" onclick="avyHeroPickService('helpdesk', 'Ticketing & Helpdesk CRM')"><span>Ticketing &amp; Helpdesk CRM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="crm-connectors" onclick="avyHeroPickService('crm-connectors', 'Zoho, Salesforce & vTiger Sync')"><span>Zoho, Salesforce &amp; vTiger Sync</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="truecaller" onclick="avyHeroPickService('truecaller', 'Truecaller Verified & CNAM')"><span>Truecaller Verified &amp; CNAM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="crm"
+              onclick="avyHeroPickService('crm', 'E-Call URM & Sales CRM')"><span>E-Call URM &amp; Sales CRM</span><i
+                class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="waba"
+              onclick="avyHeroPickService('waba', 'Meta WABA (WhatsApp API)')"><span>Meta WABA (WhatsApp API)</span><i
+                class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="ai-lms"
+              onclick="avyHeroPickService('ai-lms', 'Avyukta AI LMS & Payroll')"><span>Avyukta AI LMS &amp;
+                Payroll</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="hrms-task"
+              onclick="avyHeroPickService('hrms-task', 'HRMS & Staff Task GPS CRM')"><span>HRMS &amp; Staff Task GPS
+                CRM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="accounts-billing"
+              onclick="avyHeroPickService('accounts-billing', 'Accounts & GST Billing CRM')"><span>Accounts &amp; GST
+                Billing CRM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="helpdesk"
+              onclick="avyHeroPickService('helpdesk', 'Ticketing & Helpdesk CRM')"><span>Ticketing &amp; Helpdesk
+                CRM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="crm-connectors"
+              onclick="avyHeroPickService('crm-connectors', 'Zoho, Salesforce & vTiger Sync')"><span>Zoho, Salesforce
+                &amp; vTiger Sync</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="truecaller"
+              onclick="avyHeroPickService('truecaller', 'Truecaller Verified & CNAM')"><span>Truecaller Verified &amp;
+                CNAM</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
           </div>
 
           <div class="avy-hero-dd-group">
             <div class="avy-hero-dd-heading">VoIP, Hardware &amp; Plans</div>
-            <button type="button" class="avy-hero-dd-opt" data-val="voip" onclick="avyHeroPickService('voip', 'Global & India VoIP / SIP')"><span>Global &amp; India VoIP / SIP</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="dubai" onclick="avyHeroPickService('dubai', 'Dubai & MENA Enterprise Suite')"><span>Dubai &amp; MENA Enterprise Suite</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="gateways" onclick="avyHeroPickService('gateways', 'GSM / PRI Gateways & IP-PBX')"><span>GSM / PRI Gateways &amp; IP-PBX</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="deploy" onclick="avyHeroPickService('deploy', 'Cloud, On-Premise & WFH Plans')"><span>Cloud, On-Premise &amp; WFH Plans</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
-            <button type="button" class="avy-hero-dd-opt" data-val="command-911" onclick="avyHeroPickService('command-911', '2026 AI Command & 911 CAD')"><span>2026 AI Command &amp; 911 CAD</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="voip"
+              onclick="avyHeroPickService('voip', 'Global & India VoIP / SIP')"><span>Global &amp; India VoIP /
+                SIP</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="dubai"
+              onclick="avyHeroPickService('dubai', 'Dubai & MENA Enterprise Suite')"><span>Dubai &amp; MENA Enterprise
+                Suite</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="gateways"
+              onclick="avyHeroPickService('gateways', 'GSM / PRI Gateways & IP-PBX')"><span>GSM / PRI Gateways &amp;
+                IP-PBX</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="deploy"
+              onclick="avyHeroPickService('deploy', 'Cloud, On-Premise & WFH Plans')"><span>Cloud, On-Premise &amp; WFH
+                Plans</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
+            <button type="button" class="avy-hero-dd-opt" data-val="command-911"
+              onclick="avyHeroPickService('command-911', '2026 AI Command & 911 CAD')"><span>2026 AI Command &amp; 911
+                CAD</span><i class="fas fa-check avy-hero-dd-check" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
@@ -997,8 +1058,8 @@
       <!-- Card 1 (Left Tall): Predictive Dialer Portal -->
       <a href="#matrixTable" class="avy-bento-card avy-bento-card--tall"
         onclick="return avyHeroSelectCard('dialer', '');">
-        <img src="assets/images/hero-dialer.jpg?v=3" alt="Avyukta WebRTC Predictive Dialer Keypad" class="avy-card-photo"
-          style="object-position: center 45%;" onerror="this.style.display='none'">
+        <img src="assets/images/hero-dialer.jpg?v=3" alt="Avyukta WebRTC Predictive Dialer Keypad"
+          class="avy-card-photo" style="object-position: center 45%;" onerror="this.style.display='none'">
 
         <div class="avy-card-placeholder avy-card-placeholder--dialer" aria-hidden="true">
           <span class="avy-ui-chip"><i class="fas fa-phone-volume"></i> Avyukta Dialer 25.6</span>
@@ -1838,7 +1899,7 @@
 
         <!-- Card 1: Predictive Dialer 25.6 -->
         <a href="#matrixTable" class="avy-svc-card avy-svc-card--plum" data-index="0"
-          onmouseenter="avySvcScheduleExpand(0)" onfocus="avySvcExpand(0)" onblur="avySvcScheduleCollapse()"
+          onmouseenter="avySvcScheduleExpand(0)" onfocus="if (window.innerWidth > 960) avySvcExpand(0)" onblur="avySvcScheduleCollapse()"
           onclick="return avySvcCardClick(event, 0, 'dialer', '');">
           <div class="avy-svc-card-content">
             <div>
@@ -1886,7 +1947,7 @@
 
         <!-- Card 2: AI Voice & Automation -->
         <a href="#matrixTable" class="avy-svc-card avy-svc-card--pink" data-index="1"
-          onmouseenter="avySvcScheduleExpand(1)" onfocus="avySvcExpand(1)" onblur="avySvcScheduleCollapse()"
+          onmouseenter="avySvcScheduleExpand(1)" onfocus="if (window.innerWidth > 960) avySvcExpand(1)" onblur="avySvcScheduleCollapse()"
           onclick="return avySvcCardClick(event, 1, 'dialer', 'AI');">
           <div class="avy-svc-card-content">
             <div>
@@ -1933,7 +1994,7 @@
 
         <!-- Card 3: Cloud VoIP & IP-PBX -->
         <a href="#matrixTable" class="avy-svc-card avy-svc-card--cobalt" data-index="2"
-          onmouseenter="avySvcScheduleExpand(2)" onfocus="avySvcExpand(2)" onblur="avySvcScheduleCollapse()"
+          onmouseenter="avySvcScheduleExpand(2)" onfocus="if (window.innerWidth > 960) avySvcExpand(2)" onblur="avySvcScheduleCollapse()"
           onclick="return avySvcCardClick(event, 2, 'dialer', 'IVR');">
           <div class="avy-svc-card-content">
             <div>
@@ -1980,7 +2041,7 @@
 
         <!-- Card 4: E-Call CRM & WABA -->
         <a href="#matrixTable" class="avy-svc-card avy-svc-card--mint" data-index="3"
-          onmouseenter="avySvcScheduleExpand(3)" onfocus="avySvcExpand(3)" onblur="avySvcScheduleCollapse()"
+          onmouseenter="avySvcScheduleExpand(3)" onfocus="if (window.innerWidth > 960) avySvcExpand(3)" onblur="avySvcScheduleCollapse()"
           onclick="return avySvcCardClick(event, 3, 'crm', '');">
           <div class="avy-svc-card-content">
             <div>
@@ -2272,7 +2333,7 @@
   /* Bottom Decorative Strip inside Each Card */
   .avy-why-strip {
     position: relative;
-    height: 54px;
+    height: 74px;
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid rgba(15, 23, 42, 0.08);
@@ -2391,11 +2452,11 @@
 
   @media (max-width: 640px) {
     .avy-why-outer {
-      padding-bottom: 34px;
+      padding-bottom: 24px;
     }
 
     .avy-why-wrap {
-      padding: 40px 16px 180px;
+      padding: 40px 16px 154px;
     }
 
     .avy-why-header {
@@ -2424,10 +2485,11 @@
     }
 
     .avy-why-scene {
-      right: 0;
-      bottom: -30px;
-      width: 280px;
-      height: 200px;
+      right: 50%;
+      transform: translateX(50%);
+      bottom: -14px;
+      width: 224px;
+      height: 160px;
     }
   }
 </style>
@@ -4184,11 +4246,16 @@
     .avy-fx-header {
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
+      gap: 14px;
+    }
+
+    .avy-fx-header-left,
+    .avy-fx-header-right {
+      max-width: 100%;
     }
 
     .avy-fx-services-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .avy-fx-bento--2 {
@@ -4216,11 +4283,19 @@
 
   @media (max-width: 640px) {
     .avy-fx-outer {
-      padding: 52px 14px 68px;
+      padding: 48px 14px 60px;
     }
 
     .avy-fx-ambient-svg {
       display: none;
+    }
+
+    .avy-fx-bento--2 .avy-fx-seam-ico {
+      margin-left: 18px;
+    }
+
+    .avy-fx-bento--2 .avy-fx-body {
+      padding: 0 18px 20px;
     }
   }
 </style>
@@ -4597,7 +4672,6 @@
   });
 </script>
 
-<!-- AVYUKTA-AI-CRM-START -->
 <!-- =========================================================================
      AVYUKTA FEATURE PORTAL — INTERACTIVE AI CRM VIDEO SHOWCASE SECTION
      Inspired by 40/60 Split Interactive Bento Layout (Outcrowd style).
@@ -5054,6 +5128,11 @@
 
     .avy-aicrm-bottom {
       padding-left: 0;
+      align-items: center;
+    }
+
+    .avy-aicrm-summary {
+      max-width: 100%;
     }
   }
 
@@ -5070,6 +5149,31 @@
     .avy-aicrm-stage {
       min-height: 330px;
       border-radius: 16px;
+    }
+
+    .avy-aicrm-stage-top {
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      gap: 8px;
+    }
+
+    .avy-aicrm-stage-badge {
+      max-width: calc(100% - 76px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .avy-aicrm-stage-cta {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+    }
+
+    .avy-aicrm-demo-pill {
+      padding: 9px 15px;
+      font-size: 0.78rem;
     }
 
     .avy-aicrm-pane.has-video {
@@ -5852,7 +5956,8 @@
   .avy-df-brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px 10px;
     margin-bottom: 10px;
     color: #041824;
     font-size: 0.98rem;
@@ -6097,7 +6202,7 @@
       </div>
       <div class="avy-demo-field">
         <label for="avyDemoContact">Work Email or Phone</label>
-        <input type="text" id="avyDemoContact" name="contact" placeholder="e.g. +91 98XXXXXXXX or name@company.com" required>
+        <input type="text" id="avyDemoContact" name="contact" placeholder="+91 98XXXXXXXX or name@company.com" required>
       </div>
       <div class="avy-demo-field">
         <label for="avyDemoProduct">Primary Focus</label>

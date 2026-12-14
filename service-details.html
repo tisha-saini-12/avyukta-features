@@ -11,6 +11,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
+    html,
     body {
       margin: 0;
       background: #f8fafc;
@@ -18,6 +19,7 @@
       font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
     /* Top Sticky Navigation Bar */
@@ -116,7 +118,9 @@
     }
 
     .avy-sd-hero-left {
+      width: 100%;
       max-width: 740px;
+      min-width: 0;
     }
 
     .avy-sd-kicker {
@@ -381,11 +385,12 @@
 
     .avy-sd-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
     .avy-sd-tile {
+      min-width: 0;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 15px;
@@ -408,6 +413,11 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .avy-sd-tile-top > div {
+      min-width: 0;
     }
 
     .avy-sd-tile-icon {
@@ -453,6 +463,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 6px;
       padding-top: 8px;
       border-top: 1px dashed #e2e8f0;
@@ -511,7 +522,7 @@
 
     .avy-sd-other-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -548,37 +559,100 @@
 
     @media (max-width: 1080px) {
       .avy-sd-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .avy-sd-other-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 780px) {
       .avy-sd-actions {
+        width: 100%;
+        max-width: 100%;
+        flex-shrink: 1;
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
+        justify-content: flex-start;
       }
       .avy-sd-other-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 640px) {
+      .avy-sd-nav-inner {
+        padding: 8px 14px;
+        gap: 8px;
+      }
+      .avy-sd-back {
+        padding: 6px 12px;
+        font-size: 0.78rem;
+      }
+      .avy-sd-switcher {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .avy-sd-switcher::-webkit-scrollbar {
+        display: none;
+      }
+      .avy-sd-sw-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 5px 11px;
+        font-size: 0.74rem;
+      }
+      .avy-sd-hero {
+        padding: 26px 14px 30px;
+      }
+      .avy-sd-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .avy-sd-wa,
+      .avy-sd-call {
+        width: 100%;
+        justify-content: center;
+      }
+      .avy-sd-main {
+        padding: 20px 12px 48px;
+      }
+      .avy-sd-panel {
+        border-radius: 18px;
+      }
       .avy-sd-grid,
       .avy-sd-other-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .avy-sd-search-box {
         max-width: 100%;
+        min-width: 0;
+        width: 100%;
       }
       .avy-sd-toolbar,
-      .avy-sd-subtabs,
       .avy-sd-cards-wrap {
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .avy-sd-subtabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 10px 14px;
+        gap: 6px;
+      }
+      .avy-sd-subtabs::-webkit-scrollbar {
+        display: none;
+      }
+      .avy-sd-subtab {
+        flex-shrink: 0;
+        white-space: nowrap;
       }
     }
   </style>
@@ -588,7 +662,7 @@
   <!-- Top Sticky Navigation -->
   <header class="avy-sd-nav">
     <div class="avy-sd-nav-inner">
-      <a href="preview.html#matrixTable" class="avy-sd-back">
+      <a href="index.html#matrixTable" class="avy-sd-back">
         <i class="fas fa-arrow-left" aria-hidden="true"></i>
         <span>Back to All Services</span>
       </a>

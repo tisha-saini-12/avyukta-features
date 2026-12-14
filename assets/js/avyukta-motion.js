@@ -20,15 +20,15 @@
       '  100% { opacity: 1; translate: 0 0; }',
       '}',
       '@keyframes avyCharIn {',
-      '  0% { opacity: 0; translate: 0 18px; filter: blur(4px); }',
-      '  100% { opacity: 1; translate: 0 0; filter: blur(0); }',
+      '  0% { opacity: 0; translate: 0 10px; }',
+      '  100% { opacity: 1; translate: 0 0; }',
       '}',
       'html.avy-motion-on .avy-reveal {',
       '  opacity: 0;',
-      '  translate: 0 22px;',
+      '  translate: 0 14px;',
       '}',
       'html.avy-motion-on .avy-reveal.is-inview {',
-      '  animation: avyFadeInUp 0.64s cubic-bezier(0.22, 1, 0.36, 1) var(--avy-delay, 0ms) both;',
+      '  animation: avyFadeInUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--avy-delay, 0ms) both;',
       '}',
       '.avy-word {',
       '  display: inline-block;',
@@ -39,11 +39,10 @@
       '}',
       'html.avy-motion-on .avy-split-heading:not(.is-inview) .avy-char {',
       '  opacity: 0;',
-      '  translate: 0 18px;',
-      '  filter: blur(4px);',
+      '  translate: 0 10px;',
       '}',
       'html.avy-motion-on .avy-split-heading.is-inview .avy-char {',
-      '  animation: avyCharIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--char-delay, 0ms) both;',
+      '  animation: avyCharIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--char-delay, 0ms) both;',
       '}',
       'html.avy-motion-on .avy-split-heading .avy-mrv-highlight,',
       'html.avy-motion-on .avy-split-heading .avy-fx-highlight {',
@@ -75,22 +74,22 @@
   }
 
   var STAGGER_GROUPS = [
-    { selector: '.avy-hero-subtitle, .avy-hero-search-row', step: 90, max: 180 },
-    { selector: '.avy-bento-grid .avy-bento-card, .avy-bento-grid .avy-stat-card', step: 85, max: 320 },
-    { selector: '.avy-svc-section .avy-svc-eyebrow, .avy-svc-section .avy-svc-header-right, .avy-svc-section .avy-svc-cta', step: 80, max: 160 },
-    { selector: '.avy-svc-section .avy-svc-card', step: 75, max: 300 },
-    { selector: '.avy-why-wrap .avy-why-eyebrow, .avy-why-wrap .avy-why-footer-row', step: 80, max: 160 },
-    { selector: '.avy-why-wrap .avy-why-card', step: 85, max: 255 },
-    { selector: '.avy-mrv-section .avy-mrv-eyebrow, .avy-mrv-section .avy-mrv-header-right, .avy-mrv-section .avy-mrv-marquee-outer', step: 85, max: 180 },
-    { selector: '#matrixTable .avy-fx-eyebrow, #matrixTable .avy-fx-header-right', step: 80, max: 160 },
-    { selector: '#matrixTable .avy-fx-svc-card', step: 70, max: 350 },
+    { selector: '.avy-hero-subtitle, .avy-hero-search-row', step: 55, max: 110 },
+    { selector: '.avy-bento-grid .avy-bento-card, .avy-bento-grid .avy-stat-card', step: 50, max: 160 },
+    { selector: '.avy-svc-section .avy-svc-eyebrow, .avy-svc-section .avy-svc-header-right, .avy-svc-section .avy-svc-cta', step: 50, max: 100 },
+    { selector: '.avy-svc-section .avy-svc-card', step: 45, max: 150 },
+    { selector: '.avy-why-wrap .avy-why-eyebrow, .avy-why-wrap .avy-why-footer-row', step: 50, max: 100 },
+    { selector: '.avy-why-wrap .avy-why-card', step: 50, max: 150 },
+    { selector: '.avy-mrv-section .avy-mrv-eyebrow, .avy-mrv-section .avy-mrv-header-right, .avy-mrv-section .avy-mrv-marquee-outer', step: 50, max: 110 },
+    { selector: '#matrixTable .avy-fx-eyebrow, #matrixTable .avy-fx-header-right', step: 45, max: 90 },
+    { selector: '#matrixTable .avy-fx-svc-card', step: 40, max: 160 },
     { selector: '#ai-crm-showcase .avy-aicrm-shell', step: 0, max: 0 },
-    { selector: '#ai-crm-showcase .avy-aicrm-row', step: 80, max: 240 },
-    { selector: '#ai-crm-showcase .avy-aicrm-bottom', step: 110, max: 110 },
-    { selector: '#book-demo .avy-demo-eyebrow, #book-demo .avy-demo-bottom, #book-demo .avy-demo-footer', step: 85, max: 220 },
-    { selector: '.avy-sd-kicker, .avy-sd-summary, .avy-sd-specs, .avy-sd-actions, .avy-sd-panel, .avy-sd-others h2', step: 75, max: 240 },
-    { selector: '#avySdGrid .avy-sd-tile', step: 35, max: 315 },
-    { selector: '#avySdOtherGrid .avy-sd-other-card', step: 55, max: 275 }
+    { selector: '#ai-crm-showcase .avy-aicrm-row', step: 45, max: 135 },
+    { selector: '#ai-crm-showcase .avy-aicrm-bottom', step: 60, max: 60 },
+    { selector: '#book-demo .avy-demo-eyebrow, #book-demo .avy-demo-bottom, #book-demo .avy-demo-footer', step: 45, max: 120 },
+    { selector: '.avy-sd-kicker, .avy-sd-summary, .avy-sd-specs, .avy-sd-actions, .avy-sd-panel, .avy-sd-others h2', step: 45, max: 140 },
+    { selector: '#avySdGrid .avy-sd-tile', step: 25, max: 160 },
+    { selector: '#avySdOtherGrid .avy-sd-other-card', step: 35, max: 150 }
   ];
 
   var io = null;
@@ -234,7 +233,7 @@
     var pending = doc.querySelectorAll('.avy-reveal:not(.is-inview), .avy-split-heading:not(.is-inview)');
     for (var i = 0; i < pending.length; i++) {
       var rect = pending[i].getBoundingClientRect();
-      if (rect.top < vh * 0.95) {
+      if (rect.top < vh * 1.15) {
         revealEl(pending[i]);
       }
     }
@@ -285,8 +284,8 @@
           }
         }
       }, {
-        threshold: 0.06,
-        rootMargin: '0px 0px -36px 0px'
+        threshold: 0.01,
+        rootMargin: '140px 0px 140px 0px'
       });
     }
 
@@ -294,11 +293,22 @@
     observeOrReveal(initial);
     watchDynamicContent();
 
-    global.addEventListener('scroll', sweepPassedElements, { passive: true });
+    var sweepTimer = null;
+    function scheduleSweep() {
+      sweepPassedElements();
+      if (sweepTimer) clearTimeout(sweepTimer);
+      sweepTimer = setTimeout(sweepPassedElements, 140);
+    }
+
+    global.addEventListener('scroll', scheduleSweep, { passive: true });
+    global.addEventListener('resize', scheduleSweep, { passive: true });
+    global.addEventListener('touchend', scheduleSweep, { passive: true });
+    global.addEventListener('keyup', scheduleSweep, { passive: true });
     global.addEventListener('hashchange', function () {
       setTimeout(sweepPassedElements, 120);
     });
-    setTimeout(sweepPassedElements, 1600);
+    setTimeout(sweepPassedElements, 400);
+    setTimeout(sweepPassedElements, 1200);
   }
 
   global.avyRefreshMotion = function () {
